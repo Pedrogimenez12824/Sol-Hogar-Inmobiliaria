@@ -4,7 +4,7 @@
 export const datos = {
   nombre: "Sol & Hogar",
   // Dirección pública de la web (para Google, enlaces compartidos y datos estructurados).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://solyhogar-inmobiliaria.pages.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sol-hogar-inmobiliaria.pages.dev",
   subtitulo: "Inmobiliaria",
   eslogan: "Más que una inmobiliaria,",
   esloganScript: "tu hogar.",
