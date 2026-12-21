@@ -7,8 +7,9 @@ import {
   Pagina,
   TituloSeccion,
 } from "@/components/sites/solyhogar/bloques";
-import { datos, inmuebles, servicios, valores } from "@/components/sites/solyhogar/datos";
+import { datos, inmuebles, servicios } from "@/components/sites/solyhogar/datos";
 import { formatoFecha, noticias } from "@/components/sites/solyhogar/noticias";
+import { AsiTrabajamos } from "@/components/sites/solyhogar/asi-trabajamos";
 import { InmuebleCard } from "@/components/sites/solyhogar/inmueble-card";
 import { InstagramIcon, LogoStacked } from "@/components/sites/solyhogar/logo";
 
@@ -256,29 +257,6 @@ function Nosotros() {
   );
 }
 
-function Valores() {
-  return (
-    <section className="bg-ink px-4 py-20 sm:px-[45px] sm:py-24">
-      <div className="mx-auto grid max-w-[1350px] gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <div>
-          <TituloSeccion className="mt-0">Así trabajamos</TituloSeccion>
-          <p className="mt-5 max-w-sm leading-[1.8] text-cream/75">
-            Sin promesas raras ni prisas: lo que te decimos el primer día es lo que hacemos.
-          </p>
-        </div>
-        <dl className="divide-y divide-cream/15 border-y border-cream/15">
-          {valores.map((v) => (
-            <div key={v.titulo} className="grid gap-2 py-6 sm:grid-cols-[1fr_1.4fr] sm:gap-10">
-              <dt className="font-brand text-[1.6rem] font-medium leading-tight text-cream">{v.titulo}</dt>
-              <dd className="leading-[1.75] text-cream/75">{v.texto}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
 function Servicios() {
   return (
     <section id="servicios" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
@@ -317,7 +295,7 @@ export default function Home() {
       <Inmuebles />
       <Banner />
       <Nosotros />
-      <Valores />
+      <AsiTrabajamos />
       <Servicios />
       <Contacto />
       <Noticias />

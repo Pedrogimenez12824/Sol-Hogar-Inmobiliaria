@@ -1,0 +1,513 @@
+<!-- ═══ Bloque "Así trabajamos" (scrollytelling) · Sol & Hogar ═══
+     Pega las tres partes (CSS, HTML y JS) donde quieras el bloque.
+     Usa las variables de la web (--color-gold, --color-cream, --color-ink,
+     --font-brand, --font-sans) y trae valores de reserva si no existen.
+     Para añadir o quitar pasos: copia un <li> y añade/quita su <span> en
+     numbers-track, captions y segments. -->
+
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Bloque "Así trabajamos" (scrollytelling). Todo va prefijado con
+   .how-we-work para no chocar con el resto de la web.
+   Sin JavaScript (o con animaciones desactivadas) se ve como una
+   lista normal, completa y legible.
+   ───────────────────────────────────────────────────────────── */
+
+.how-we-work {
+  /* Colores y letras de la web (con valores de reserva si se pega en otro sitio) */
+  --hww-bg: var(--color-ink, #faf7f2);
+  --hww-text: var(--color-cream, #3a322b);
+  --hww-accent: var(--color-gold, #86642a);
+  --hww-line: color-mix(in oklab, var(--hww-text) 16%, transparent);
+  --hww-font-title: var(--font-brand, "Cormorant Garamond", Georgia, serif);
+  --hww-font-body: var(--font-sans, "Jost", system-ui, sans-serif);
+
+  /* ── Ajustes de velocidad de la transición ── */
+  --hww-duration: 700ms; /* cambio de paso: más alto = más lento y suave */
+  --hww-ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* curva: entra rápido, frena suave */
+  --hww-dim: 0.45; /* opacidad de los pasos no activos (escritorio) */
+  --hww-step-height: 62vh; /* recorrido de scroll por paso en escritorio */
+
+  --hww-progress: 0;
+  --hww-index: 0;
+
+  background: var(--hww-bg);
+  color: var(--hww-text);
+  font-family: var(--hww-font-body);
+  padding: 80px 16px;
+}
+
+.how-we-work__inner {
+  max-width: 1350px;
+  margin: 0 auto;
+  display: grid;
+  gap: 40px;
+}
+
+.how-we-work__title {
+  margin: 0;
+  font-family: var(--hww-font-title);
+  font-weight: 500;
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.how-we-work__intro {
+  margin: 20px 0 0;
+  max-width: 24rem;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+/* El bloque visual grande solo se usa en escritorio con JS */
+.how-we-work__visual {
+  display: none;
+}
+
+/* ── Línea de tiempo (pasos) ── */
+.how-we-work__timeline {
+  position: relative;
+  padding-left: 36px;
+}
+
+.how-we-work__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-we-work__rail {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: 1px;
+  background: var(--hww-line);
+}
+
+.how-we-work__rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hww-accent);
+  transform-origin: top;
+  transform: scaleY(1); /* sin JS: línea completa */
+}
+
+.how-we-work__step {
+  position: relative;
+  padding: 0 0 40px;
+}
+.how-we-work__step:last-child {
+  padding-bottom: 0;
+}
+
+/* Punto de cada paso sobre la línea */
+.how-we-work__step::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: -36px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--hww-accent);
+  background: var(--hww-accent);
+  transition: background-color var(--hww-duration) var(--hww-ease), transform var(--hww-duration) var(--hww-ease);
+}
+
+.how-we-work__step-num {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--hww-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.how-we-work__step-title {
+  margin: 4px 0 0;
+  font-family: var(--hww-font-title);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.how-we-work__step-text {
+  margin: 8px 0 0;
+  max-width: 32rem;
+  line-height: 1.75;
+  opacity: 0.8;
+}
+
+/* ═════════ Con JS: progreso, paso activo y apariciones ═════════ */
+
+.how-we-work--js .how-we-work__rail-fill {
+  transform: scaleY(var(--hww-progress));
+  will-change: transform;
+}
+
+.how-we-work--js .how-we-work__step::before {
+  background: var(--hww-bg);
+}
+.how-we-work--js .how-we-work__step.is-past::before,
+.how-we-work--js .how-we-work__step.is-active::before {
+  background: var(--hww-accent);
+}
+.how-we-work--js .how-we-work__step.is-active::before {
+  transform: scale(1.25);
+}
+
+/* Móvil y tablet: cada paso entra suave al hacer scroll, sin nada fijo */
+@media (max-width: 1023px) {
+  .how-we-work--js .how-we-work__step {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity var(--hww-duration) var(--hww-ease), transform var(--hww-duration) var(--hww-ease);
+  }
+  .how-we-work--js .how-we-work__step.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ═════════ Escritorio ═════════ */
+@media (min-width: 1024px) {
+  .how-we-work {
+    padding: 112px 45px;
+  }
+  .how-we-work__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 96px;
+  }
+  .how-we-work__title {
+    font-size: 2.9rem;
+  }
+  .how-we-work__step {
+    padding-bottom: 56px;
+  }
+  .how-we-work__step-title {
+    font-size: 1.9rem;
+  }
+
+  /* Columna izquierda fija mientras se recorren los pasos */
+  .how-we-work--js .how-we-work__sticky {
+    position: sticky;
+    top: 120px;
+  }
+
+  .how-we-work--js .how-we-work__visual {
+    display: block;
+    margin-top: 48px;
+  }
+
+  .how-we-work__counter {
+    margin: 0;
+    font-size: 0.875rem;
+    opacity: 0.75;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Número gigante: una columna de números que se desliza */
+  .how-we-work__numbers {
+    height: 1em;
+    margin-top: 8px;
+    overflow: hidden;
+    font-family: var(--hww-font-title);
+    font-weight: 500;
+    font-size: clamp(8rem, 13vw, 13rem);
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--hww-accent);
+  }
+  .how-we-work__numbers-track {
+    display: flex;
+    flex-direction: column;
+    transform: translate3d(0, calc(var(--hww-index) * -1em), 0);
+    transition: transform var(--hww-duration) var(--hww-ease);
+    will-change: transform;
+  }
+  .how-we-work__numbers-track > span {
+    display: block;
+    height: 1em;
+  }
+
+  /* Título del paso activo bajo el número */
+  .how-we-work__captions {
+    display: grid;
+    margin-top: 16px;
+    font-family: var(--hww-font-title);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .how-we-work__captions > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition: opacity var(--hww-duration) var(--hww-ease), transform var(--hww-duration) var(--hww-ease);
+  }
+
+  /* Cuatro segmentos que se van completando */
+  .how-we-work__segments {
+    display: flex;
+    gap: 6px;
+    margin-top: 28px;
+    max-width: 260px;
+  }
+  .how-we-work__segments > span {
+    flex: 1;
+    height: 2px;
+    background: var(--hww-line);
+    overflow: hidden;
+  }
+  .how-we-work__segments > span::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--hww-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--hww-duration) var(--hww-ease);
+  }
+
+  /* En escritorio con JS los números van en el bloque grande, no en cada paso */
+  .how-we-work--js .how-we-work__step-num {
+    display: none;
+  }
+
+  /* Recorrido de scroll y paso activo destacado */
+  .how-we-work--js .how-we-work__step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--hww-step-height);
+    padding-bottom: 0;
+    opacity: var(--hww-dim);
+    transform: scale(0.97);
+    transform-origin: left center;
+    transition: opacity var(--hww-duration) var(--hww-ease), transform var(--hww-duration) var(--hww-ease);
+  }
+  .how-we-work--js .how-we-work__step::before {
+    top: 50%;
+    margin-top: -6px;
+  }
+  .how-we-work--js .how-we-work__step.is-active {
+    opacity: 1;
+    transform: none;
+  }
+  .how-we-work--js .how-we-work__step.is-active .how-we-work__step-title {
+    color: var(--hww-accent);
+  }
+  .how-we-work--js .how-we-work__step-title {
+    transition: color var(--hww-duration) var(--hww-ease);
+  }
+}
+
+/* Paso activo en el bloque visual */
+.how-we-work__captions > span.is-active {
+  opacity: 1;
+  transform: none;
+}
+.how-we-work__segments > span.is-done::after {
+  transform: scaleX(1);
+}
+
+/* Animaciones desactivadas por el usuario: todo quieto y visible */
+@media (prefers-reduced-motion: reduce) {
+  .how-we-work *,
+  .how-we-work *::before,
+  .how-we-work *::after {
+    transition: none !important;
+  }
+}
+.how-we-work--static .how-we-work__step {
+  opacity: 1 !important;
+  transform: none !important;
+}
+</style>
+
+<section class="how-we-work" aria-labelledby="how-we-work-titulo">
+  <div class="how-we-work__inner">
+    <div class="how-we-work__aside">
+      <div class="how-we-work__sticky">
+        <h2 id="how-we-work-titulo" class="how-we-work__title">Así trabajamos</h2>
+        <p class="how-we-work__intro">Sin promesas raras ni prisas: lo que te decimos el primer día es lo que hacemos.</p>
+        <div class="how-we-work__visual" aria-hidden="true">
+          <p class="how-we-work__counter">Paso <span class="how-we-work__counter-num">01</span> de 04</p>
+          <div class="how-we-work__numbers">
+            <div class="how-we-work__numbers-track">
+            <span>01</span>
+            <span>02</span>
+            <span>03</span>
+            <span>04</span>
+            </div>
+          </div>
+          <div class="how-we-work__captions">
+            <span>Te hablamos claro</span>
+            <span>Sabes con quién hablas</span>
+            <span>Pocas casas, bien llevadas</span>
+            <span>Hasta que tengas las llaves</span>
+          </div>
+          <div class="how-we-work__segments">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-we-work__timeline">
+      <span class="how-we-work__rail" aria-hidden="true"><span class="how-we-work__rail-fill"></span></span>
+      <ol class="how-we-work__steps">
+        <li class="how-we-work__step">
+          <span class="how-we-work__step-num">01</span>
+          <h3 class="how-we-work__step-title">Te hablamos claro</h3>
+          <p class="how-we-work__step-text">Desde la primera llamada sabes qué cuesta, qué papeles hacen falta y cuánto se suele tardar. Sin letra pequeña.</p>
+        </li>
+        <li class="how-we-work__step">
+          <span class="how-we-work__step-num">02</span>
+          <h3 class="how-we-work__step-title">Sabes con quién hablas</h3>
+          <p class="how-we-work__step-text">Una sola persona lleva lo tuyo de principio a fin y te coge el teléfono.</p>
+        </li>
+        <li class="how-we-work__step">
+          <span class="how-we-work__step-num">03</span>
+          <h3 class="how-we-work__step-title">Pocas casas, bien llevadas</h3>
+          <p class="how-we-work__step-text">Preferimos una cartera pequeña y cuidada a una lista interminable de anuncios.</p>
+        </li>
+        <li class="how-we-work__step">
+          <span class="how-we-work__step-num">04</span>
+          <h3 class="how-we-work__step-title">Hasta que tengas las llaves</h3>
+          <p class="how-we-work__step-text">Seguimos contigo hasta la firma en notaría, y también después si nos necesitas.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+// Motor del bloque "Así trabajamos" (scrollytelling). JavaScript nativo, sin librerías.
+// - IntersectionObserver: qué paso está activo y cuándo aparece cada paso (móvil).
+// - scroll + requestAnimationFrame: barra de progreso según el scroll real dentro del bloque.
+// Solo escribe clases y variables CSS (--hww-progress, --hww-index); las animaciones son CSS
+// con transform y opacity.
+
+// ───── Ajustes de sensibilidad ─────
+// Altura de la pantalla (0 = arriba, 1 = abajo) por la que tiene que pasar un paso para activarse.
+// Más bajo (0.4) = se activa antes; más alto (0.65) = hay que bajar más.
+const HWW_ANCLA = 0.55;
+// Cuándo "entra" cada paso en móvil: -12 % = cuando ya lleva un poco dentro de la pantalla.
+const HWW_MARGEN_REVEAL = "0px 0px -12% 0px";
+
+/**
+ * Arranca el bloque. Devuelve una función que lo desmonta.
+ * @param {HTMLElement | null} raiz elemento con la clase .how-we-work
+ * @returns {() => void}
+ */
+function iniciarAsiTrabajamos(raiz) {
+  if (!raiz || raiz.dataset.hwwListo === "1") return function () {};
+  raiz.dataset.hwwListo = "1";
+
+  var pasos = Array.prototype.slice.call(raiz.querySelectorAll(".how-we-work__step"));
+  var lista = raiz.querySelector(".how-we-work__steps");
+  var contador = raiz.querySelector(".how-we-work__counter-num");
+  var titulos = Array.prototype.slice.call(raiz.querySelectorAll(".how-we-work__captions > span"));
+  var segmentos = Array.prototype.slice.call(raiz.querySelectorAll(".how-we-work__segments > span"));
+  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Sin animaciones (o navegador muy antiguo): el bloque se queda estático y legible.
+  if (reducido || !("IntersectionObserver" in window) || !lista || pasos.length === 0) {
+    raiz.classList.add("how-we-work--static");
+    return function () {
+      raiz.classList.remove("how-we-work--static");
+      delete raiz.dataset.hwwListo;
+    };
+  }
+
+  raiz.classList.add("how-we-work--js");
+
+  // ── Paso activo ──
+  var activo = -1;
+  function activar(i) {
+    if (i === activo) return;
+    activo = i;
+    for (var k = 0; k < pasos.length; k++) {
+      pasos[k].classList.toggle("is-active", k === i);
+      pasos[k].classList.toggle("is-past", k < i);
+      if (titulos[k]) titulos[k].classList.toggle("is-active", k === i);
+      if (segmentos[k]) segmentos[k].classList.toggle("is-done", k <= i);
+    }
+    raiz.style.setProperty("--hww-index", String(i));
+    if (contador) contador.textContent = String(i + 1).padStart(2, "0");
+  }
+  activar(0);
+
+  // Una "línea" invisible a la altura HWW_ANCLA: el paso que la cruza es el activo.
+  var arriba = Math.round(HWW_ANCLA * 100);
+  var obsActivo = new IntersectionObserver(
+    function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) activar(pasos.indexOf(e.target));
+      });
+    },
+    { rootMargin: "-" + arriba + "% 0px -" + (100 - arriba) + "% 0px", threshold: 0 },
+  );
+
+  // ── Aparición suave de cada paso (se usa en móvil; en escritorio no cambia nada) ──
+  var obsReveal = new IntersectionObserver(
+    function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          obsReveal.unobserve(e.target);
+        }
+      });
+    },
+    { rootMargin: HWW_MARGEN_REVEAL, threshold: 0 },
+  );
+
+  pasos.forEach(function (p) {
+    obsActivo.observe(p);
+    obsReveal.observe(p);
+  });
+
+  // ── Barra de progreso: un cálculo por fotograma como máximo ──
+  var pendiente = false;
+  function medir() {
+    pendiente = false;
+    var r = lista.getBoundingClientRect();
+    if (r.height === 0) return; // bloque oculto
+    // El recorrido termina en el centro del último paso: la barra se llena justo cuando se activa.
+    var ultimo = pasos[pasos.length - 1];
+    var recorrido = r.height - ultimo.offsetHeight / 2;
+    var p = (window.innerHeight * HWW_ANCLA - r.top) / recorrido;
+    p = p < 0 ? 0 : p > 1 ? 1 : p;
+    raiz.style.setProperty("--hww-progress", p.toFixed(4));
+  }
+  function alMover() {
+    if (!pendiente) {
+      pendiente = true;
+      window.requestAnimationFrame(medir);
+    }
+  }
+  window.addEventListener("scroll", alMover, { passive: true });
+  window.addEventListener("resize", alMover);
+  window.addEventListener("hashchange", alMover);
+  medir();
+
+  return function () {
+    obsActivo.disconnect();
+    obsReveal.disconnect();
+    window.removeEventListener("scroll", alMover);
+    window.removeEventListener("resize", alMover);
+    window.removeEventListener("hashchange", alMover);
+    raiz.classList.remove("how-we-work--js");
+    pasos.forEach(function (p) {
+      p.classList.remove("is-active", "is-past", "is-visible");
+    });
+    delete raiz.dataset.hwwListo;
+  };
+}
+
+  document.querySelectorAll(".how-we-work").forEach(function (r) { iniciarAsiTrabajamos(r); });
+})();
+</script>
