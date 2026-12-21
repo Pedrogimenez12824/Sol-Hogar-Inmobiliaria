@@ -30,7 +30,17 @@ function Hero() {
       id="inicio"
       className="oscuro relative isolate flex items-center justify-center overflow-hidden bg-ink px-4 py-12 sm:min-h-[560px] sm:py-14"
     >
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(201,164,108,0.16),transparent_62%)]" />
+      <div data-sh-parallax className="absolute inset-0 -z-20">
+        <Image
+          src="/sites/solyhogar/foto-casa-noche.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="sh-tono sh-par-foto object-cover"
+        />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_40%,rgba(29,26,23,0.78)_0%,rgba(29,26,23,0.9)_60%,rgba(29,26,23,0.97)_100%)]" />
 
       <div className="flex flex-col items-center text-center">
         <div className="sh-reveal"><LogoStacked /></div>
@@ -67,6 +77,7 @@ function Accesos() {
       enlace: "/inmuebles",
       cta: "Ver inmuebles",
       fondo: "bg-[#2b2620]",
+      foto: "/sites/solyhogar/foto-salon-calido.jpg",
     },
     {
       id: "valoracion",
@@ -76,20 +87,30 @@ function Accesos() {
       enlace: "/valoracion",
       cta: "Pedir valoración",
       fondo: "bg-[#232729]",
+      foto: "/sites/solyhogar/foto-llaves.jpg",
     },
   ];
   return (
     <section className="bg-ink px-4 py-16 sm:px-[45px] sm:py-20">
       <div className="mx-auto grid max-w-[1350px] gap-6 md:grid-cols-2 md:gap-8">
-        {tarjetas.map(({ id, etiqueta, titulo, texto, enlace, cta, fondo }, i) => (
+        {tarjetas.map(({ id, etiqueta, titulo, texto, enlace, cta, fondo, foto }, i) => (
           <Link
             key={id}
             id={id}
             href={enlace}
             style={{ "--sh-i": i } as React.CSSProperties}
-            className={`sh-reveal group flex scroll-mt-24 flex-col rounded-[20px] border border-gold/10 p-8 transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)] sm:p-12 ${fondo}`}
+            className={`sh-reveal group flex scroll-mt-24 flex-col overflow-hidden rounded-[20px] border border-gold/10 ${fondo}`}
           >
-            <div className="flex flex-col">
+            <div className="relative aspect-[16/9] overflow-hidden">
+              <Image
+                src={foto}
+                alt=""
+                fill
+                sizes="(min-width:768px) 50vw, 100vw"
+                className="sh-tono object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            </div>
+            <div className="flex flex-col p-8 sm:p-10">
               <p className="text-sm text-cream/70">{etiqueta}</p>
               <h2 className="mt-1 font-brand text-[2.2rem] font-medium leading-tight text-cream sm:text-[2.6rem]">{titulo}</h2>
               <p className="mt-4 max-w-md leading-[1.75] text-cream/75">{texto}</p>
@@ -166,7 +187,7 @@ function Noticias() {
                     src={n.imagen}
                     alt=""
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="sh-tono object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     sizes="(min-width:768px) 33vw, 100vw"
                   />
                 </div>
@@ -238,6 +259,12 @@ function Nosotros() {
 }
 
 const tonosPila = ["bg-[#2b2620]", "bg-[#232729]", "bg-panel", "bg-[#2d2924]"];
+const fotosPila = [
+  "/sites/solyhogar/foto-salon-diseno.jpg",
+  "/sites/solyhogar/foto-casa-moderna.jpg",
+  "/sites/solyhogar/foto-casa-atardecer.jpg",
+  "/sites/solyhogar/foto-firma.jpg",
+];
 
 function Servicios() {
   return (
@@ -257,16 +284,27 @@ function Servicios() {
             <li key={s.titulo} className="sh-pila__carta" style={{ "--i": i } as React.CSSProperties}>
               <Link
                 href={s.enlace}
-                className={`group flex min-h-[260px] flex-col rounded-[20px] border border-gold/15 p-8 shadow-[0_-12px_40px_rgba(0,0,0,0.35)] sm:min-h-[300px] sm:p-10 ${tonosPila[i % tonosPila.length]}`}
+                className={`group grid overflow-hidden rounded-[20px] border border-gold/15 shadow-[0_-12px_40px_rgba(0,0,0,0.35)] sm:min-h-[300px] sm:grid-cols-[1.25fr_1fr] ${tonosPila[i % tonosPila.length]}`}
               >
+                <div className="relative h-36 overflow-hidden sm:order-2 sm:h-auto">
+                  <Image
+                    src={fotosPila[i % fotosPila.length]}
+                    alt=""
+                    fill
+                    sizes="(min-width:1024px) 300px, (min-width:640px) 40vw, 100vw"
+                    className="sh-tono object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                  />
+                </div>
+                <div className="flex flex-col p-7 sm:p-9">
                 <div className="flex items-start justify-between gap-6">
-                  <h3 className="font-brand text-[1.9rem] font-medium leading-tight text-cream sm:text-[2.3rem]">{s.titulo}</h3>
+                  <h3 className="font-brand text-[1.8rem] font-medium leading-tight text-cream sm:text-[2.1rem]">{s.titulo}</h3>
                   <span className="pt-2 font-brand text-xl text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <p className="mt-4 max-w-md flex-1 leading-[1.8] text-cream/75 sm:text-[1.05rem]">{s.texto}</p>
                 <span className="mt-6 self-start text-[0.95rem] font-medium text-gold underline decoration-gold/40 underline-offset-[6px] transition-colors group-hover:decoration-gold">
                   {s.cta}
                 </span>
+                </div>
               </Link>
             </li>
           ))}

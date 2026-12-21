@@ -68,7 +68,7 @@ export default async function Articulo({ params }: { params: Promise<{ slug: str
           <p className="mt-5 text-lg leading-relaxed text-cream/70">{n.resumen}</p>
           {n.imagen && (
             <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[2px]">
-              <Image src={n.imagen} alt="" fill className="object-cover" sizes="768px" />
+              <Image src={n.imagen} alt="" fill className="sh-tono object-cover" sizes="768px" />
             </div>
           )}
           <div className="mt-10">

@@ -425,3 +425,8 @@
     display: none;
   }
 }
+
+/* Mismo tono cálido para todas las fotos de ambiente (encaja con el dorado) */
+.sh-tono {
+  filter: sepia(0.18) saturate(0.88) brightness(0.94) contrast(1.03);
+}

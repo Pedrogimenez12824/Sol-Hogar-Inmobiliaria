@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ContactoPage() {
   return (
     <Pagina>
-      <Cabecera antetitulo="Contacto" titulo="Hablemos de tu próximo hogar" texto="Escríbenos, llámanos o mándanos un WhatsApp. Te respondemos lo antes posible." />
+      <Cabecera foto="/sites/solyhogar/foto-salon-calido.jpg" antetitulo="Contacto" titulo="Hablemos de tu próximo hogar" texto="Escríbenos, llámanos o mándanos un WhatsApp. Te respondemos lo antes posible." />
       <Contacto id="formulario" intro={false} />
     </Pagina>
   );

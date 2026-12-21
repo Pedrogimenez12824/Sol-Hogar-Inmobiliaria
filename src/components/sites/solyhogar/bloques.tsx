@@ -130,16 +130,30 @@ export function Cabecera({
   antetitulo,
   titulo,
   texto,
+  foto,
   children,
 }: {
   antetitulo?: string;
   titulo: string;
   texto?: ReactNode;
+  foto?: string;
   children?: ReactNode;
 }) {
   return (
     <section className="oscuro relative isolate overflow-hidden border-b border-gold/15 bg-ink px-4 pb-16 pt-16 sm:px-[45px] sm:pb-24 sm:pt-24">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,rgba(201,164,108,0.12),transparent_55%)]" />
+      {foto && (
+        <div data-sh-parallax className="absolute inset-0 -z-20">
+          <Image src={foto} alt="" fill priority sizes="100vw" className="sh-tono sh-par-foto object-cover" />
+        </div>
+      )}
+      <div
+        className={cn(
+          "absolute inset-0 -z-10",
+          foto
+            ? "bg-[linear-gradient(90deg,rgba(29,26,23,0.94)_0%,rgba(29,26,23,0.82)_45%,rgba(29,26,23,0.55)_100%)]"
+            : "bg-[radial-gradient(ellipse_at_15%_0%,rgba(201,164,108,0.12),transparent_55%)]",
+        )}
+      />
       <div className="mx-auto max-w-[1350px]">
         {antetitulo && <Antetitulo>{antetitulo}</Antetitulo>}
         <h1 className="sh-reveal mt-5 max-w-3xl font-brand text-[2.6rem] font-medium leading-[1.05] text-balance text-cream sm:text-[4rem]">

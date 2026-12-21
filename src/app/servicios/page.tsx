@@ -28,7 +28,7 @@ const servicios = [
 export default function Servicios() {
   return (
     <Pagina>
-      <Cabecera antetitulo="Nuestros servicios" titulo="Las ventajas de vender y comprar con Sol & Hogar">
+      <Cabecera foto="/sites/solyhogar/foto-salon-luz.jpg" antetitulo="Nuestros servicios" titulo="Las ventajas de vender y comprar con Sol & Hogar">
         <ul className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
           {ventajas.map((v) => (
             <li key={v} className="border-l-2 border-gold/50 pl-4 text-cream/80">

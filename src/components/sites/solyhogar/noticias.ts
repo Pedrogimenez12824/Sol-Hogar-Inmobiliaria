@@ -18,6 +18,7 @@ export const noticias: Noticia[] = [
     titulo: "Qué documentos necesitas para vender tu vivienda",
     fecha: "2026-12-01",
     categoria: "Consejos",
+    imagen: "/sites/solyhogar/foto-firma.jpg",
     resumen:
       "Tener los papeles preparados desde el principio acorta los plazos y da confianza al comprador. Te contamos cuáles son los habituales.",
     cuerpo: [
@@ -39,6 +40,7 @@ export const noticias: Noticia[] = [
     titulo: "Cómo preparar tu casa para las visitas",
     fecha: "2026-11-20",
     categoria: "Consejos",
+    imagen: "/sites/solyhogar/foto-salon-amarillo.jpg",
     resumen:
       "Pequeños cambios hacen que el comprador se imagine viviendo en tu casa. Luz, orden y pocos objetos personales.",
     cuerpo: [

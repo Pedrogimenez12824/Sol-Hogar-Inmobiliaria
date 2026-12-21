@@ -12,6 +12,7 @@ export default function Valoracion() {
   return (
     <Pagina>
       <Cabecera
+        foto="/sites/solyhogar/foto-casa-atardecer.jpg"
         antetitulo="¿Quieres vender tu inmueble?"
         titulo="¿Cuánto vale tu casa? Te lo decimos gratis."
         texto="Conocemos el mercado de la zona y te damos una valoración precisa según las características de tu vivienda. Sin compromiso."

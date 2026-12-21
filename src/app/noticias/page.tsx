@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Noticias() {
   return (
     <Pagina>
-      <Cabecera antetitulo="Noticias inmobiliarias" titulo="Noticias, consejos y novedades" />
+      <Cabecera foto="/sites/solyhogar/foto-salon-diseno.jpg" antetitulo="Noticias inmobiliarias" titulo="Noticias, consejos y novedades" />
       <section className="bg-ink-2 px-4 py-16 sm:px-[45px] sm:py-20">
         <div className="mx-auto max-w-[1350px]">
           {noticias.length === 0 ? (
@@ -25,7 +25,7 @@ export default function Noticias() {
                 <Link key={n.slug} href={`/noticias/${n.slug}`} className="group flex flex-col overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
                   <div className="relative aspect-[16/10] overflow-hidden bg-[linear-gradient(160deg,#2d2924_0%,#3a3229_100%)]">
                     {n.imagen ? (
-                      <Image src={n.imagen} alt="" fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" />
+                      <Image src={n.imagen} alt="" fill className="sh-tono object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" />
                     ) : (
                       <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
                     )}
