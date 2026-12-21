@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CircleCheck } from "lucide-react";
 import { BotonContorno, Cabecera, Pagina } from "@/components/sites/solyhogar/bloques";
 
 export const metadata: Metadata = {
@@ -32,8 +31,7 @@ export default function Servicios() {
       <Cabecera antetitulo="Nuestros servicios" titulo="Las ventajas de vender y comprar con Sol & Hogar">
         <ul className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
           {ventajas.map((v) => (
-            <li key={v} className="flex gap-3 text-cream/80">
-              <CircleCheck className="mt-0.5 size-5 shrink-0 text-gold" />
+            <li key={v} className="border-l-2 border-gold/50 pl-4 text-cream/80">
               {v}
             </li>
           ))}

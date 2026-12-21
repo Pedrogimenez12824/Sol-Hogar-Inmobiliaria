@@ -1,8 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, FileSignature, KeyRound, Search, Tag } from "lucide-react";
 import {
-  Antetitulo,
   BotonContorno,
   BotonLleno,
   Contacto,
@@ -12,18 +10,15 @@ import {
 import { datos, inmuebles, servicios, valores } from "@/components/sites/solyhogar/datos";
 import { formatoFecha, noticias } from "@/components/sites/solyhogar/noticias";
 import { InmuebleCard } from "@/components/sites/solyhogar/inmueble-card";
-import { InstagramIcon, LogoMark, LogoStacked } from "@/components/sites/solyhogar/logo";
-
-const iconosServicios = [Search, KeyRound, Tag, FileSignature];
+import { InstagramIcon, LogoStacked } from "@/components/sites/solyhogar/logo";
 
 function EnlaceFlecha({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-gold transition-colors hover:text-gold-light"
+      className="text-[0.95rem] font-medium text-gold underline decoration-gold/40 underline-offset-[6px] transition-colors hover:decoration-gold"
     >
       {children}
-      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
     </Link>
   );
 }
@@ -38,8 +33,7 @@ function Hero() {
 
       <div className="flex flex-col items-center text-center">
         <LogoStacked />
-        <span className="mt-5 h-8 w-px bg-gradient-to-b from-gold/70 to-transparent sm:mt-8 sm:h-12" />
-        <h1 className="mt-4 sm:mt-6 font-brand text-[2.6rem] font-medium leading-[1.05] text-cream sm:text-[3.4rem] 2xl:text-[4rem]">
+        <h1 className="mt-6 sm:mt-8 font-brand text-[2.6rem] font-medium leading-[1.05] text-cream sm:text-[3.4rem] 2xl:text-[4rem]">
           {datos.eslogan}
           <span className="mt-2 block font-script text-[3.6rem] font-normal text-gold sm:text-[4.6rem] 2xl:text-[5.5rem]">
             {datos.esloganScript}
@@ -66,45 +60,39 @@ function Accesos() {
   const tarjetas = [
     {
       id: "comprar",
-      Icono: KeyRound,
       etiqueta: "Comprar o alquilar",
-      titulo: "Ver los inmuebles de nuestra agencia",
-      texto: "Consulta los pisos, casas y locales que tenemos disponibles. Te ayudamos a estrenar tu nuevo hogar.",
+      titulo: "Busco casa",
+      texto: "Mira los pisos, casas y locales que llevamos. Si no ves lo que buscas, cuéntanoslo y te avisamos cuando entre algo que encaje.",
       enlace: "/inmuebles",
       cta: "Ver inmuebles",
       fondo: "bg-[#f1ebdf]",
     },
     {
       id: "valoracion",
-      Icono: Tag,
       etiqueta: "Vender",
-      titulo: "¿Vendes un inmueble?",
-      texto: "Pídenos una valoración gratuita y te diremos cuánto vale tu casa para que puedas venderla rápidamente.",
+      titulo: "Quiero vender",
+      texto: "Vamos a ver tu casa y te decimos un precio real según lo que se está vendiendo en tu zona. Gratis y sin compromiso.",
       enlace: "/valoracion",
-      cta: "Valoración gratuita",
+      cta: "Pedir valoración",
       fondo: "bg-[#e5ecef]",
     },
   ];
   return (
     <section className="bg-ink px-4 py-16 sm:px-[45px] sm:py-20">
       <div className="mx-auto grid max-w-[1350px] gap-6 md:grid-cols-2 md:gap-8">
-        {tarjetas.map(({ id, Icono, etiqueta, titulo, texto, enlace, cta, fondo }) => (
+        {tarjetas.map(({ id, etiqueta, titulo, texto, enlace, cta, fondo }) => (
           <Link
             key={id}
             id={id}
             href={enlace}
-            className={`group flex scroll-mt-24 flex-col gap-6 rounded-[20px] p-8 transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)] sm:flex-row sm:items-center sm:gap-10 sm:p-10 ${fondo}`}
+            className={`group flex scroll-mt-24 flex-col rounded-[20px] p-8 transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)] sm:p-12 ${fondo}`}
           >
-            <span className="grid size-20 shrink-0 place-items-center rounded-full bg-panel text-gold shadow-sm transition-transform group-hover:scale-105 sm:size-24">
-              <Icono className="size-8 sm:size-9" strokeWidth={1.1} />
-            </span>
-            <div>
-              <p className="text-[0.68rem] font-medium uppercase tracking-[0.3em] text-gold">{etiqueta}</p>
-              <h2 className="mt-2 font-brand text-[1.75rem] font-medium leading-tight text-cream sm:text-[2rem]">{titulo}</h2>
-              <p className="mt-3 font-light leading-[1.75] text-cream/70">{texto}</p>
-              <span className="mt-5 inline-flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-gold">
+            <div className="flex flex-col">
+              <p className="text-sm text-cream/70">{etiqueta}</p>
+              <h2 className="mt-1 font-brand text-[2.2rem] font-medium leading-tight text-cream sm:text-[2.6rem]">{titulo}</h2>
+              <p className="mt-4 max-w-md leading-[1.75] text-cream/75">{texto}</p>
+              <span className="mt-6 self-start text-[0.95rem] font-medium text-gold underline decoration-gold/40 underline-offset-[6px] transition-colors group-hover:decoration-gold">
                 {cta}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
               </span>
             </div>
           </Link>
@@ -115,38 +103,36 @@ function Accesos() {
 }
 
 function Inmuebles() {
-  const huecos = inmuebles.length === 0;
+  if (inmuebles.length === 0) {
+    return (
+      <section id="inmuebles" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-24">
+        <div className="mx-auto grid max-w-[1350px] gap-10 rounded-[20px] bg-panel p-8 shadow-[0_6px_24px_rgba(40,30,15,0.08)] sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
+          <div>
+            <TituloSeccion className="mt-0">Estamos preparando las primeras viviendas</TituloSeccion>
+            <p className="mt-5 max-w-xl leading-[1.8] text-cream/75 sm:text-[1.05rem]">
+              Muy pronto verás aquí los pisos y casas que llevamos. Si buscas algo concreto, dinos zona, presupuesto y
+              lo que necesitas, y te avisamos antes de publicarlo.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+            <BotonLleno href="/contacto">Dime qué buscas</BotonLleno>
+            <BotonContorno href="/valoracion">Quiero vender mi casa</BotonContorno>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section id="inmuebles" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
-        <div className="flex flex-col items-center text-center">
-          <Antetitulo>Nuestra cartera</Antetitulo>
-          <TituloSeccion>Inmuebles destacados{datos.ciudad ? ` en ${datos.ciudad}` : ""}</TituloSeccion>
-        </div>
+        <TituloSeccion className="mt-0 text-center">Inmuebles destacados{datos.ciudad ? ` en ${datos.ciudad}` : ""}</TituloSeccion>
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {huecos
-            ? Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="group overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(160deg,#f3ede3_0%,#e3d8c6_100%)]">
-                    <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
-                    <span className="absolute left-4 top-4 rounded-full bg-panel px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-gold shadow-sm">
-                      Próximamente
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <p className="font-brand text-2xl font-medium text-cream/80">Nuevo inmueble</p>
-                    <p className="mt-1 text-sm font-light text-cream/50">Muy pronto disponible</p>
-                  </div>
-                </div>
-              ))
-            : inmuebles.slice(0, 4).map((p) => <InmuebleCard key={p.id} inmueble={p} />)}
+          {inmuebles.slice(0, 4).map((p) => (
+            <InmuebleCard key={p.id} inmueble={p} />
+          ))}
         </div>
         <div className="mt-14 flex justify-center">
-          {huecos ? (
-            <BotonContorno href="/contacto">Pregúntanos por inmuebles</BotonContorno>
-          ) : (
-            <BotonContorno href="/inmuebles">Ver todos los inmuebles</BotonContorno>
-          )}
+          <BotonContorno href="/inmuebles">Ver todos los inmuebles</BotonContorno>
         </div>
       </div>
     </section>
@@ -184,17 +170,14 @@ function Noticias() {
     <section className="bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Antetitulo>Actualidad</Antetitulo>
-            <TituloSeccion>Noticias y consejos</TituloSeccion>
-          </div>
+          <TituloSeccion className="mt-0">Consejos para comprar y vender</TituloSeccion>
           <EnlaceFlecha href="/noticias">Ver todas</EnlaceFlecha>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
+        <div className={`mt-12 grid gap-8 ${noticias.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {noticias.slice(0, 3).map((n) => (
             <Link key={n.slug} href={`/noticias/${n.slug}`} className="group flex flex-col overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[linear-gradient(160deg,#f3ede3_0%,#e3d8c6_100%)]">
-                {n.imagen ? (
+              {n.imagen && (
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={n.imagen}
                     alt=""
@@ -202,10 +185,8 @@ function Noticias() {
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     sizes="(min-width:768px) 33vw, 100vw"
                   />
-                ) : (
-                  <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
-                )}
-              </div>
+                </div>
+              )}
               <div className="flex flex-1 flex-col p-6 sm:p-7">
               <p className="text-[0.68rem] font-medium uppercase tracking-[0.25em] text-gold">
                 {n.categoria}
@@ -216,9 +197,8 @@ function Noticias() {
                 {n.titulo}
               </h3>
               <p className="mt-3 flex-1 font-light leading-[1.75] text-cream/65">{n.resumen}</p>
-              <span className="mt-5 inline-flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-gold">
+              <span className="mt-6 self-start text-[0.95rem] font-medium text-gold underline decoration-gold/40 underline-offset-[6px] transition-colors group-hover:decoration-gold">
                 Leer más
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
               </span>
               </div>
             </Link>
@@ -234,16 +214,15 @@ function Nosotros() {
     <section id="nosotros" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto grid max-w-[1350px] items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
         <div>
-          <Antetitulo>Sobre nosotros</Antetitulo>
-          <TituloSeccion>Más que una inmobiliaria</TituloSeccion>
+          <TituloSeccion className="mt-0">Hola, soy Santiago</TituloSeccion>
           <div className="mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/75 sm:text-[1.05rem]">
             <p>
-              Sol &amp; Hogar nace con una meta clara: que comprar, vender o alquilar una casa sea un proceso sencillo,
-              cercano y sin sorpresas.
+              Monté Sol &amp; Hogar porque comprar o vender una casa no debería ser un lío. Quiero que sepas en todo
+              momento cómo va lo tuyo, qué falta y cuánto queda.
             </p>
             <p>
-              Trabajamos con confianza, cercanía, resultados y compromiso. Te acompañamos en cada paso, tanto si buscas tu
-              nueva casa como si quieres vender la tuya.
+              Llevo pocas viviendas a la vez para poder dedicarles tiempo de verdad: las fotos, las visitas, los papeles y
+              la firma en notaría. Si me llamas, te cojo yo.
             </p>
           </div>
           {datos.fundador && <p className="mt-8 font-script text-4xl text-gold">{datos.fundador}</p>}
@@ -280,21 +259,21 @@ function Nosotros() {
 function Valores() {
   return (
     <section className="bg-ink px-4 py-20 sm:px-[45px] sm:py-24">
-      <div className="mx-auto max-w-[1350px]">
-        <Antetitulo>Cómo trabajamos</Antetitulo>
-        <TituloSeccion>Nuestros valores</TituloSeccion>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {valores.map((v, i) => (
-            <div
-              key={v.titulo}
-              className="rounded-[20px] bg-ink-2 p-8"
-            >
-              <span className="font-brand text-lg text-gold/80">0{i + 1}</span>
-              <h3 className="mt-3 font-brand text-[1.9rem] font-medium text-cream">{v.titulo}</h3>
-              <p className="mt-3 font-light leading-[1.75] text-cream/65">{v.texto}</p>
+      <div className="mx-auto grid max-w-[1350px] gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div>
+          <TituloSeccion className="mt-0">Así trabajamos</TituloSeccion>
+          <p className="mt-5 max-w-sm leading-[1.8] text-cream/75">
+            Sin promesas raras ni prisas: lo que te decimos el primer día es lo que hacemos.
+          </p>
+        </div>
+        <dl className="divide-y divide-cream/15 border-y border-cream/15">
+          {valores.map((v) => (
+            <div key={v.titulo} className="grid gap-2 py-6 sm:grid-cols-[1fr_1.4fr] sm:gap-10">
+              <dt className="font-brand text-[1.6rem] font-medium leading-tight text-cream">{v.titulo}</dt>
+              <dd className="leading-[1.75] text-cream/75">{v.texto}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
@@ -305,28 +284,22 @@ function Servicios() {
     <section id="servicios" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Antetitulo>Servicios</Antetitulo>
-            <TituloSeccion>Te acompañamos en todo</TituloSeccion>
-          </div>
+          <TituloSeccion className="mt-0">En qué te ayudamos</TituloSeccion>
           <EnlaceFlecha href="/servicios">Todos los servicios</EnlaceFlecha>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {servicios.map((s, i) => {
-            const Icono = iconosServicios[i];
+          {servicios.map((s) => {
             return (
               <Link
                 key={s.titulo}
                 href={s.enlace}
                 className="group flex flex-col rounded-[20px] bg-panel p-8 shadow-[0_6px_24px_rgba(40,30,15,0.08)] transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)]"
               >
-                <span className="grid size-14 place-items-center rounded-full bg-gold/10 text-gold"><Icono className="size-7" strokeWidth={1.3} /></span>
-                <h3 className="mt-6 font-brand text-[1.6rem] font-medium leading-tight text-cream">{s.titulo}</h3>
-                <p className="mt-3 flex-1 font-light leading-[1.75] text-cream/65">{s.texto}</p>
-                <span className="mt-6 inline-flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-gold">
+                <h3 className="font-brand text-[1.6rem] font-medium leading-tight text-cream">{s.titulo}</h3>
+                <p className="mt-3 flex-1 leading-[1.75] text-cream/75">{s.texto}</p>
+                <span className="mt-6 self-start text-[0.95rem] font-medium text-gold underline decoration-gold/40 underline-offset-[6px] transition-colors group-hover:decoration-gold">
                   {s.cta}
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-                </span>
+                  </span>
               </Link>
             );
           })}

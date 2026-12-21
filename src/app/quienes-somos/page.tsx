@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check } from "lucide-react";
 import { BotonContorno, Cabecera, Equipo, ListaContacto, Pagina } from "@/components/sites/solyhogar/bloques";
 import { datos } from "@/components/sites/solyhogar/datos";
 
@@ -41,8 +40,7 @@ export default function QuienesSomos() {
             <h3 className="mt-10 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-gold">Qué hacemos por ti</h3>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {queHacemos.map((t) => (
-                <li key={t} className="flex gap-3 text-[0.98rem] text-cream/80">
-                  <Check className="mt-1 size-4 shrink-0 text-gold" />
+                <li key={t} className="border-l-2 border-gold/50 pl-4 text-[0.98rem] text-cream/80">
                   {t}
                 </li>
               ))}

@@ -71,20 +71,20 @@ export const inmuebles: Inmueble[] = [];
 
 export const valores = [
   {
-    titulo: "Confianza",
-    texto: "Te contamos las cosas claras desde el primer día, sin letra pequeña.",
+    titulo: "Te hablamos claro",
+    texto: "Desde la primera llamada sabes qué cuesta, qué papeles hacen falta y cuánto se suele tardar. Sin letra pequeña.",
   },
   {
-    titulo: "Cercanía",
-    texto: "Trato directo y personal: siempre sabes con quién hablas.",
+    titulo: "Sabes con quién hablas",
+    texto: "Una sola persona lleva lo tuyo de principio a fin y te coge el teléfono.",
   },
   {
-    titulo: "Resultados",
-    texto: "Trabajamos cada operación hasta cerrarla en las mejores condiciones.",
+    titulo: "Pocas casas, bien llevadas",
+    texto: "Preferimos una cartera pequeña y cuidada a una lista interminable de anuncios.",
   },
   {
-    titulo: "Compromiso",
-    texto: "Tu meta es la nuestra: te acompañamos hasta que tengas las llaves.",
+    titulo: "Hasta que tengas las llaves",
+    texto: "Seguimos contigo hasta la firma en notaría, y también después si nos necesitas.",
   },
 ] as const;
 

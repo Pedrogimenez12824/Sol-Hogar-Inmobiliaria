@@ -75,11 +75,10 @@ export function Antetitulo({
   return (
     <p
       className={cn(
-        "flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-gold",
+        "text-sm font-medium text-gold",
         className,
       )}
     >
-      <span className="h-px w-8 bg-gold/70" aria-hidden="true" />
       {children}
     </p>
   );
@@ -164,7 +163,7 @@ function DatoContacto({
 }) {
   return (
     <li className="flex items-center gap-4 text-sm text-cream/85">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold/10 text-gold">
+      <span className="grid size-6 shrink-0 place-items-center text-gold">
         <Icono className="size-[17px]" />
       </span>
       <span className="min-w-0 break-words">{children}</span>
@@ -340,8 +339,7 @@ export function Contacto({
       <div className="mx-auto max-w-[1100px]">
         {intro && (
           <div className="mb-12 max-w-2xl">
-            <Antetitulo>Contacto</Antetitulo>
-            <TituloSeccion>Hablemos de tu próxima casa</TituloSeccion>
+            <TituloSeccion className="mt-0">Hablemos de tu próxima casa</TituloSeccion>
             <p className="mt-5 font-light leading-[1.8] text-cream/70">
               Cuéntanos si quieres comprar, vender o alquilar y te respondemos
               lo antes posible, sin compromiso.
