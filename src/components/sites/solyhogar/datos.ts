@@ -72,19 +72,19 @@ export const inmuebles: Inmueble[] = [];
 export const valores = [
   {
     titulo: "Transparencia desde el inicio",
-    texto: "Desde la primera llamada sabes qué cuesta, qué documentación se necesita y cuánto se suele tardar. Sin letra pequeña.",
+    texto: "Desde el primer contacto conocerás los costes, la documentación necesaria y los plazos previstos de tu operación, sin letra pequeña.",
   },
   {
-    titulo: "Un único interlocutor",
-    texto: "Una única persona se ocupa de tu operación de principio a fin y te atiende directamente.",
+    titulo: "Atención personalizada",
+    texto: "Un único profesional gestiona tu operación de principio a fin y es tu interlocutor directo en cada fase.",
   },
   {
-    titulo: "Pocas viviendas, bien atendidas",
-    texto: "Preferimos una cartera pequeña y cuidada a una lista interminable de anuncios.",
+    titulo: "Dedicación a cada inmueble",
+    texto: "Trabajamos con una cartera reducida para ofrecer a cada vivienda una gestión cuidada y un seguimiento constante.",
   },
   {
-    titulo: "Hasta que tengas las llaves",
-    texto: "Seguimos contigo hasta la firma en notaría, y también después si nos necesitas.",
+    titulo: "Hasta la entrega de llaves",
+    texto: "Te acompañamos hasta la firma en notaría y la entrega de llaves, y seguimos a tu disposición después.",
   },
 ] as const;
 

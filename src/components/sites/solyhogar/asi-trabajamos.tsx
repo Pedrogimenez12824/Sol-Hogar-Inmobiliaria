@@ -22,7 +22,7 @@ export function AsiTrabajamos() {
               Así trabajamos
             </h2>
             <p className="how-we-work__intro">
-              Sin promesas vacías ni prisas: lo que te planteamos el primer día es lo que cumplimos.
+              Un método de trabajo basado en la transparencia, la atención personal y el compromiso con cada cliente.
             </p>
             <div className="how-we-work__visual" aria-hidden="true">
               <p className="how-we-work__counter">
