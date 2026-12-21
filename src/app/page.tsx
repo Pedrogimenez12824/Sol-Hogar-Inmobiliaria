@@ -7,11 +7,11 @@ import {
   Pagina,
   TituloSeccion,
 } from "@/components/sites/solyhogar/bloques";
-import { datos, inmuebles, servicios } from "@/components/sites/solyhogar/datos";
+import { datos, servicios } from "@/components/sites/solyhogar/datos";
 import { formatoFecha, noticias } from "@/components/sites/solyhogar/noticias";
 import { AsiTrabajamos } from "@/components/sites/solyhogar/asi-trabajamos";
-import { InmuebleCard } from "@/components/sites/solyhogar/inmueble-card";
-import { InstagramIcon, LogoMark, LogoStacked } from "@/components/sites/solyhogar/logo";
+import { Destacados } from "@/components/sites/solyhogar/destacados";
+import { InstagramIcon, LogoStacked } from "@/components/sites/solyhogar/logo";
 
 function EnlaceFlecha({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -104,39 +104,22 @@ function Accesos() {
   );
 }
 
-function Inmuebles() {
-  const huecos = inmuebles.length === 0;
+// Párrafos cuyas palabras se van iluminando al bajar (data-sh-palabras en animaciones-motor.js)
+function TextoQueSeEnciende({ parrafos, className }: { parrafos: string[]; className?: string }) {
+  const total = parrafos.reduce((n, p) => n + p.split(" ").length, 0);
+  let w = 0;
   return (
-    <section id="inmuebles" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
-      <div className="mx-auto max-w-[1350px]">
-        <TituloSeccion className="sh-reveal mt-0 text-center">Inmuebles destacados{datos.ciudad ? ` en ${datos.ciudad}` : ""}</TituloSeccion>
-        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {huecos
-            ? Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="sh-reveal group overflow-hidden rounded-[20px] bg-panel" style={{ "--sh-i": i } as React.CSSProperties}>
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(160deg,#2d2924_0%,#3a3229_100%)]">
-                    <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
-                    <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-gold ">
-                      Próximamente
-                    </span>
-                  </div>
-                  <div className="p-5">
-                    <p className="font-brand text-2xl font-medium text-cream/80">Nuevo inmueble</p>
-                    <p className="mt-1 text-sm font-light text-cream/50">Muy pronto disponible</p>
-                  </div>
-                </div>
-              ))
-            : inmuebles.slice(0, 4).map((p) => <InmuebleCard key={p.id} inmueble={p} />)}
-        </div>
-        <div className="mt-14 flex justify-center">
-          {huecos ? (
-            <BotonContorno href="/contacto">Pregúntanos por inmuebles</BotonContorno>
-          ) : (
-            <BotonContorno href="/inmuebles">Ver todos los inmuebles</BotonContorno>
-          )}
-        </div>
-      </div>
-    </section>
+    <div data-sh-palabras className={className} style={{ "--n": total } as React.CSSProperties}>
+      {parrafos.map((p) => (
+        <p key={p}>
+          {p.split(" ").map((palabra, i) => (
+            <span key={i} className="sh-palabra" style={{ "--w": w++ } as React.CSSProperties}>
+              {palabra}{" "}
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
   );
 }
 
@@ -216,16 +199,13 @@ function Nosotros() {
       <div className="mx-auto grid max-w-[1350px] items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
         <div>
           <TituloSeccion className="sh-reveal mt-0">Hola, soy Santiago</TituloSeccion>
-          <div style={{ "--sh-i": 1 } as React.CSSProperties} className="sh-reveal mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/75 sm:text-[1.05rem]">
-            <p>
-              Monté Sol &amp; Hogar porque comprar o vender una casa no debería ser un lío. Quiero que sepas en todo
-              momento cómo va lo tuyo, qué falta y cuánto queda.
-            </p>
-            <p>
-              Llevo pocas viviendas a la vez para poder dedicarles tiempo de verdad: las fotos, las visitas, los papeles y
-              la firma en notaría. Si me llamas, te cojo yo.
-            </p>
-          </div>
+          <TextoQueSeEnciende
+            className="mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/90 sm:text-[1.05rem]"
+            parrafos={[
+              "Monté Sol & Hogar porque comprar o vender una casa no debería ser un lío. Quiero que sepas en todo momento cómo va lo tuyo, qué falta y cuánto queda.",
+              "Llevo pocas viviendas a la vez para poder dedicarles tiempo de verdad: las fotos, las visitas, los papeles y la firma en notaría. Si me llamas, te cojo yo.",
+            ]}
+          />
           {datos.fundador && <p className="mt-8 font-script text-4xl text-gold">{datos.fundador}</p>}
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
             <BotonContorno href="/quienes-somos">Conócenos</BotonContorno>
@@ -257,32 +237,40 @@ function Nosotros() {
   );
 }
 
+const tonosPila = ["bg-[#2b2620]", "bg-[#232729]", "bg-panel", "bg-[#2d2924]"];
+
 function Servicios() {
   return (
     <section id="servicios" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
-      <div className="mx-auto max-w-[1350px]">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      <div className="mx-auto grid max-w-[1350px] gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div className="lg:sticky lg:top-[130px] lg:self-start">
           <TituloSeccion className="sh-reveal mt-0">En qué te ayudamos</TituloSeccion>
-          <EnlaceFlecha href="/servicios">Todos los servicios</EnlaceFlecha>
+          <p className="sh-reveal mt-5 max-w-sm leading-[1.8] text-cream/75" style={{ "--sh-i": 1 } as React.CSSProperties}>
+            Desde la primera llamada hasta el día de la firma: te ayudamos a comprar, vender o saber cuánto vale tu casa.
+          </p>
+          <div className="sh-reveal mt-6" style={{ "--sh-i": 2 } as React.CSSProperties}>
+            <EnlaceFlecha href="/servicios">Todos los servicios</EnlaceFlecha>
+          </div>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {servicios.map((s, i) => {
-            return (
+        <ol data-sh-pila className="sh-pila">
+          {servicios.map((s, i) => (
+            <li key={s.titulo} className="sh-pila__carta" style={{ "--i": i } as React.CSSProperties}>
               <Link
-                key={s.titulo}
                 href={s.enlace}
-                style={{ "--sh-i": i } as React.CSSProperties}
-                className="sh-reveal group flex flex-col rounded-[20px] bg-panel p-8 shadow-[0_6px_24px_rgba(40,30,15,0.08)] transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)]"
+                className={`group flex min-h-[260px] flex-col rounded-[20px] border border-gold/15 p-8 shadow-[0_-12px_40px_rgba(0,0,0,0.35)] sm:min-h-[300px] sm:p-10 ${tonosPila[i % tonosPila.length]}`}
               >
-                <h3 className="font-brand text-[1.6rem] font-medium leading-tight text-cream">{s.titulo}</h3>
-                <p className="mt-3 flex-1 leading-[1.75] text-cream/75">{s.texto}</p>
+                <div className="flex items-start justify-between gap-6">
+                  <h3 className="font-brand text-[1.9rem] font-medium leading-tight text-cream sm:text-[2.3rem]">{s.titulo}</h3>
+                  <span className="pt-2 font-brand text-xl text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <p className="mt-4 max-w-md flex-1 leading-[1.8] text-cream/75 sm:text-[1.05rem]">{s.texto}</p>
                 <span className="mt-6 self-start text-[0.95rem] font-medium text-gold underline decoration-gold/40 underline-offset-[6px] transition-colors group-hover:decoration-gold">
                   {s.cta}
-                  </span>
+                </span>
               </Link>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -293,7 +281,7 @@ export default function Home() {
     <Pagina>
       <Hero />
       <Accesos />
-      <Inmuebles />
+      <Destacados />
       <Banner />
       <Nosotros />
       <AsiTrabajamos />
