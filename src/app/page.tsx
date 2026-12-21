@@ -223,7 +223,7 @@ function Nosotros() {
           <TextoQueSeEnciende
             className="mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/90 sm:text-[1.05rem]"
             parrafos={[
-              "Fundé Sol & Hogar porque comprar o vender una casa no debería ser complicado. Quiero que sepas en todo momento cómo avanza tu operación, qué falta y cuánto queda.",
+              "Fundé Sol & Hogar con un objetivo claro: que comprar o vender una vivienda sea un proceso sencillo y transparente. Quiero que sepas en todo momento cómo avanza tu operación, qué falta y cuánto queda.",
               "Trabajo con un número reducido de inmuebles para dedicar a cada uno la atención que merece: reportaje fotográfico, visitas, documentación y firma en notaría. Y cuando llamas, soy yo quien te atiende personalmente.",
             ]}
           />
