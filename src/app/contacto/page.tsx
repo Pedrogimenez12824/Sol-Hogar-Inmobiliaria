@@ -4,6 +4,7 @@ import { Cabecera, Contacto, Pagina } from "@/components/sites/solyhogar/bloques
 export const metadata: Metadata = {
   title: "Contacto · Sol & Hogar Inmobiliaria",
   description: "Escríbenos, llámanos o mándanos un WhatsApp. Te respondemos lo antes posible.",
+  alternates: { canonical: "/contacto" },
 };
 
 export default function ContactoPage() {

@@ -8,6 +8,7 @@ import { formatoFecha, noticias } from "@/components/sites/solyhogar/noticias";
 export const metadata: Metadata = {
   title: "Noticias inmobiliarias · Sol & Hogar Inmobiliaria",
   description: "Noticias del sector inmobiliario, consejos y novedades de Sol & Hogar.",
+  alternates: { canonical: "/noticias" },
 };
 
 export default function Noticias() {

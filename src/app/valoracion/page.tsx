@@ -5,6 +5,7 @@ import { ValoracionForm } from "@/components/sites/solyhogar/formularios";
 export const metadata: Metadata = {
   title: "Valoración gratuita de tu vivienda · Sol & Hogar Inmobiliaria",
   description: "¿Quieres saber cuánto vale tu piso? Te lo decimos gratis y sin compromiso.",
+  alternates: { canonical: "/valoracion" },
 };
 
 export default function Valoracion() {

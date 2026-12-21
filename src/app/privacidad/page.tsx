@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { correo, domicilio, FichaTitular, PaginaLegal } from "@/components/sites/solyhogar/legal";
 
-export const metadata: Metadata = { title: "Política de privacidad · Sol & Hogar Inmobiliaria" };
+export const metadata: Metadata = {
+  title: "Política de privacidad · Sol & Hogar Inmobiliaria",
+  description: "Cómo trata Sol & Hogar Inmobiliaria tus datos personales y cómo ejercer tus derechos.",
+  alternates: { canonical: "/privacidad" },
+};
 
 export default function Privacidad() {
   return (

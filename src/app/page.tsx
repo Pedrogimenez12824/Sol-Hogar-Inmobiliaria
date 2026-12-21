@@ -32,23 +32,31 @@ function Hero() {
   return (
     <section
       id="inicio"
-      className="oscuro relative isolate flex min-h-[620px] items-center justify-center overflow-hidden bg-ink px-4 py-24"
+      className="oscuro relative isolate flex items-center justify-center overflow-hidden bg-ink px-4 py-12 sm:min-h-[560px] sm:py-14"
     >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(201,164,108,0.16),transparent_62%)]" />
 
       <div className="flex flex-col items-center text-center">
         <LogoStacked />
-        <span className="mt-8 h-12 w-px bg-gradient-to-b from-gold/70 to-transparent" />
-        <h1 className="mt-6 font-brand text-[2.6rem] font-medium leading-[1.05] text-cream sm:text-[4rem]">
+        <span className="mt-5 h-8 w-px bg-gradient-to-b from-gold/70 to-transparent sm:mt-8 sm:h-12" />
+        <h1 className="mt-4 sm:mt-6 font-brand text-[2.6rem] font-medium leading-[1.05] text-cream sm:text-[3.4rem] 2xl:text-[4rem]">
           {datos.eslogan}
-          <span className="mt-2 block font-script text-[3.6rem] font-normal text-gold sm:text-[5.5rem]">
+          <span className="mt-2 block font-script text-[3.6rem] font-normal text-gold sm:text-[4.6rem] 2xl:text-[5.5rem]">
             {datos.esloganScript}
           </span>
         </h1>
-        <p className="mt-8 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-cream/60 sm:text-[0.75rem] sm:tracking-[0.35em]">
+        <p className="mt-6 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-cream/60 sm:text-[0.75rem] sm:tracking-[0.35em]">
           Compra <span className="mx-1.5 text-gold sm:mx-2">·</span> Venta <span className="mx-1.5 text-gold sm:mx-2">·</span> Alquiler{" "}
           <span className="mx-1.5 text-gold sm:mx-2">·</span> Valoraciones
         </p>
+        <div className="mt-7 flex w-full max-w-[520px] flex-col gap-3 sm:flex-row sm:justify-center">
+          <BotonLleno href="/valoracion" className="sm:px-7">
+            Valora tu casa gratis
+          </BotonLleno>
+          <BotonContorno href="/inmuebles" className="sm:px-7">
+            Ver inmuebles
+          </BotonContorno>
+        </div>
       </div>
     </section>
   );

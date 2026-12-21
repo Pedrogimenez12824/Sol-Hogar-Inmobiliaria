@@ -13,7 +13,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const n = noticias.find((x) => x.slug === slug);
-  return n ? { title: `${n.titulo} · Sol & Hogar`, description: n.resumen } : { title: "Noticia no encontrada · Sol & Hogar" };
+  return n
+    ? {
+        title: `${n.titulo} · Sol & Hogar`,
+        description: n.resumen,
+        alternates: { canonical: `/noticias/${n.slug}` },
+        openGraph: { type: "article", title: n.titulo, description: n.resumen, url: `/noticias/${n.slug}` },
+      }
+    : { title: "Noticia no encontrada · Sol & Hogar", robots: { index: false } };
 }
 
 function Cuerpo({ bloques }: { bloques: string[] }) {

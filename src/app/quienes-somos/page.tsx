@@ -7,6 +7,7 @@ import { datos } from "@/components/sites/solyhogar/datos";
 export const metadata: Metadata = {
   title: "Quiénes somos · Sol & Hogar Inmobiliaria",
   description: "Conoce Sol & Hogar Inmobiliaria: nuestra historia, cómo trabajamos y nuestro equipo.",
+  alternates: { canonical: "/quienes-somos" },
 };
 
 const queHacemos = [

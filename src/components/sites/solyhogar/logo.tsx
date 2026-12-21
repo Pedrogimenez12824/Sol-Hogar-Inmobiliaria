@@ -44,7 +44,7 @@ export function LogoStacked({ className }: { className?: string }) {
       width={900}
       height={650}
       priority
-      className={cn("h-auto w-[280px] sm:w-[420px]", className)}
+      className={cn("h-auto w-[230px] sm:w-[320px] 2xl:w-[380px]", className)}
     />
   );
 }

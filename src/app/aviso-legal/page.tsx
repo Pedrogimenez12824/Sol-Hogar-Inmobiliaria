@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { correo, FichaTitular, PaginaLegal, titular } from "@/components/sites/solyhogar/legal";
 
-export const metadata: Metadata = { title: "Aviso legal · Sol & Hogar Inmobiliaria" };
+export const metadata: Metadata = {
+  title: "Aviso legal · Sol & Hogar Inmobiliaria",
+  description: "Aviso legal de Sol & Hogar Inmobiliaria: titular, condiciones de uso y responsabilidad.",
+  alternates: { canonical: "/aviso-legal" },
+};
 
 export default function AvisoLegal() {
   return (

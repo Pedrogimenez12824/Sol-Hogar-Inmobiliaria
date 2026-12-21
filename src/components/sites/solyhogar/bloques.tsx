@@ -107,11 +107,19 @@ export function TituloSeccion({
 export function Pagina({ children }: { children: ReactNode }) {
   return (
     <>
+      <a
+        href="#contenido"
+        className="sr-only z-[60] rounded-full bg-gold text-sm font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-5 focus:py-3"
+      >
+        Saltar al contenido
+      </a>
       <Header />
-      <main className="flex-1 pb-[60px] sm:pb-[64px]">
-        <div className="claro">{children}</div>
-        <Footer />
+      <main id="contenido" tabIndex={-1} className="claro flex-1 outline-none">
+        {children}
       </main>
+      <div className="pb-[60px] sm:pb-[64px]">
+        <Footer />
+      </div>
       <BarraInferior />
     </>
   );

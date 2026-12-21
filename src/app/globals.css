@@ -207,8 +207,8 @@
   --color-ink-3: #e7dfd2;
   --color-panel: #fffdf9;
   --color-cream: #3a322b;
-  --color-gold: #a8813f;
-  --color-gold-light: #8a6830;
+  --color-gold: #86642a; /* 4,6:1 o más sobre los fondos claros (WCAG AA) */
+  --color-gold-light: #6f5222;
   --color-white: #1c1814;
   color: var(--color-cream);
 }
@@ -231,4 +231,13 @@
 }
 .claro .font-light {
   font-weight: 400;
+}
+
+/* Accesibilidad: el texto secundario semitransparente no baja de 4,5:1 de contraste. */
+.claro :is(.text-cream\/40, .text-cream\/45, .text-cream\/50, .text-cream\/55, .text-cream\/60, .text-cream\/65) {
+  color: color-mix(in oklab, var(--color-cream) 80%, transparent);
+}
+.oscuro :is(.text-cream\/40, .text-cream\/45),
+:is(header, footer) :is(.text-cream\/40, .text-cream\/45) {
+  color: color-mix(in oklab, var(--color-cream) 62%, transparent);
 }

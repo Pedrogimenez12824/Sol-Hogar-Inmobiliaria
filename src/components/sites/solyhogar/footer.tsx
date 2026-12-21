@@ -57,7 +57,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/[0.06]">
-        <div className="mx-auto flex max-w-[1350px] flex-col gap-3 px-6 py-6 text-xs font-light text-cream/45 sm:flex-row sm:items-center sm:justify-between sm:px-[45px]">
+        <div className="mx-auto flex max-w-[1350px] flex-col gap-3 px-6 py-6 text-xs font-light text-cream/60 sm:flex-row sm:items-center sm:justify-between sm:px-[45px]">
           <p>© {new Date().getFullYear()} Sol &amp; Hogar Inmobiliaria. Todos los derechos reservados.</p>
           <p className="flex flex-wrap gap-x-5 gap-y-1">
             <Link href="/privacidad" className="transition-colors hover:text-gold">Privacidad</Link>

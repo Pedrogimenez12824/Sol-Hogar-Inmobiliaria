@@ -20,10 +20,11 @@ function buscar(id: string): Inmueble | undefined {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const p = buscar(id);
-  if (!p) return { title: "Inmueble no encontrado · Sol & Hogar" };
+  if (!p) return { title: "Inmueble no encontrado · Sol & Hogar", robots: { index: false } };
   return {
     title: `${tituloInmueble(p)} en ${p.zona} · ${formatoPrecio(p.precio, p.operacion)} · Sol & Hogar`,
     description: p.descripcion?.slice(0, 160) ?? `${tituloInmueble(p)} en ${p.zona}.`,
+    alternates: { canonical: `/inmuebles/${p.id}` },
   };
 }
 

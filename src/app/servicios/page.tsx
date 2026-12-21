@@ -5,6 +5,7 @@ import { BotonContorno, Cabecera, Pagina } from "@/components/sites/solyhogar/bl
 export const metadata: Metadata = {
   title: "Nuestros servicios · Sol & Hogar Inmobiliaria",
   description: "Todo lo que hacemos para vender, comprar o alquilar tu vivienda con tranquilidad.",
+  alternates: { canonical: "/servicios" },
 };
 
 const ventajas = [

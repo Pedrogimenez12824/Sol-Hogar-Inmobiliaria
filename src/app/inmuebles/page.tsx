@@ -7,6 +7,7 @@ import { Listado } from "@/components/sites/solyhogar/listado";
 export const metadata: Metadata = {
   title: "Inmuebles en venta · Sol & Hogar Inmobiliaria",
   description: "Pisos, casas y locales en venta y alquiler de Sol & Hogar Inmobiliaria.",
+  alternates: { canonical: "/inmuebles" },
 };
 
 export default function InmueblesPage() {

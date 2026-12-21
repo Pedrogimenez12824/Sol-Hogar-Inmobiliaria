@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { datos, legal, tiposInmueble } from "./datos";
 
 export const estiloCampo =
-  "h-11 w-full rounded-lg border border-transparent bg-ink-3/70 px-3.5 text-[0.95rem] text-cream outline-none transition placeholder:text-cream/40 focus:border-gold focus:bg-ink";
+  "h-11 w-full rounded-lg border border-cream/25 bg-ink-3/70 px-3.5 text-[0.95rem] text-cream outline-none transition placeholder:text-cream/60 focus:border-gold focus:bg-ink focus-visible:ring-2 focus-visible:ring-gold/40 user-invalid:border-[#b3261e] user-invalid:ring-1 user-invalid:ring-[#b3261e]/40";
 const estiloEtiqueta = "mb-2 block text-[0.68rem] font-medium uppercase tracking-[0.16em] text-cream/60";
 
 // Mientras la web no tenga servidor de correo, los formularios abren el correo del visitante
@@ -38,8 +38,8 @@ function useEnvio(asunto: string) {
     window.location.href = `mailto:${datos.email}?subject=${encodeURIComponent(asunto)}&body=${cuerpo}`;
     setAviso(
       hayArchivo
-        ? "Se ha abierto tu correo con el mensaje preparado. Adjunta ahí las fotos y envíalo."
-        : "Se ha abierto tu correo con el mensaje preparado. Solo tienes que enviarlo.",
+        ? `Se ha abierto tu correo con el mensaje preparado. Adjunta ahí las fotos y envíalo. ¿No se ha abierto? Escríbenos a ${datos.email} o llámanos al ${datos.telefono}.`
+        : `Se ha abierto tu correo con el mensaje preparado. Solo tienes que enviarlo. ¿No se ha abierto? Escríbenos a ${datos.email} o llámanos al ${datos.telefono}.`,
     );
   }
 
@@ -77,6 +77,7 @@ function Mensaje({ valorInicial, placeholder, etiqueta = "Mensaje", requerido }:
     <div>
       <label htmlFor="mensaje" className={estiloEtiqueta}>
         {etiqueta}
+        {requerido && " *"}
       </label>
       <textarea
         id="mensaje"
@@ -85,7 +86,7 @@ function Mensaje({ valorInicial, placeholder, etiqueta = "Mensaje", requerido }:
         required={requerido}
         defaultValue={valorInicial}
         placeholder={placeholder}
-        className={cn(estiloCampo, "h-auto min-h-[100px] py-2 placeholder:text-cream/35")}
+        className={cn(estiloCampo, "h-auto min-h-[100px] py-2 placeholder:text-cream/60")}
       />
     </div>
   );
@@ -104,7 +105,7 @@ function Privacidad() {
           .
         </span>
       </label>
-      <p className="text-[0.7rem] leading-relaxed text-cream/40">
+      <p className="text-[0.7rem] leading-relaxed text-cream/70">
         <span className="text-cream/55">Responsable:</span> {legal.titular || "Sol & Hogar Inmobiliaria"}.{" "}
         <span className="text-cream/55">Finalidad:</span> atender tu solicitud.{" "}
         <span className="text-cream/55">Legitimación:</span> tu consentimiento.{" "}

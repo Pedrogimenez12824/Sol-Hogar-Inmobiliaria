@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { correo, PaginaLegal, titular } from "@/components/sites/solyhogar/legal";
 
-export const metadata: Metadata = { title: "Política de cookies · Sol & Hogar Inmobiliaria" };
+export const metadata: Metadata = {
+  title: "Política de cookies · Sol & Hogar Inmobiliaria",
+  description: "Política de cookies de Sol & Hogar Inmobiliaria: esta web no utiliza cookies.",
+  alternates: { canonical: "/cookies" },
+};
 
 const navegadores = [
   ["Google Chrome", "https://support.google.com/chrome/answer/95647"],
