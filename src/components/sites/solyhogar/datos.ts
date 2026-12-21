@@ -99,7 +99,7 @@ export const servicios = [
     titulo: "Vender tu vivienda",
     texto: "Preparamos, publicitamos y enseñamos tu casa para venderla rápido y bien.",
     enlace: "/valoracion",
-    cta: "Quiero vender",
+    cta: "Vender con nosotros",
   },
   {
     titulo: "Valoración gratuita",

@@ -72,7 +72,7 @@ function Accesos() {
     {
       id: "comprar",
       etiqueta: "Comprar o alquilar",
-      titulo: "Busco casa",
+      titulo: "Encuentra tu vivienda",
       texto: "Consulta los pisos, casas y locales que tenemos a la venta. Si no encuentras lo que buscas, cuéntanoslo y te avisaremos cuando tengamos algo que encaje.",
       enlace: "/inmuebles",
       cta: "Ver inmuebles",
@@ -82,7 +82,7 @@ function Accesos() {
     {
       id: "valoracion",
       etiqueta: "Vender",
-      titulo: "Quiero vender",
+      titulo: "Vende tu vivienda",
       texto: "Visitamos tu vivienda y te damos un precio realista, basado en las ventas recientes de tu zona. Gratis y sin compromiso.",
       enlace: "/valoracion",
       cta: "Pedir valoración",
