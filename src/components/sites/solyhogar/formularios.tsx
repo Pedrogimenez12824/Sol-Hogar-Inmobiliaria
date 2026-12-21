@@ -30,7 +30,7 @@ function useEnvio(asunto: string) {
 
     if (datos.email.trim() === "") {
       setAviso(
-        "Gracias. El formulario todavía no está conectado a un correo: escríbenos por Instagram mientras tanto.",
+        "Gracias por tu mensaje. Si lo prefieres, también puedes contactarnos por teléfono o WhatsApp.",
       );
       return;
     }
@@ -162,7 +162,7 @@ export function ContactForm({ titulo = "Contacta" }: { titulo?: string }) {
         <Campo id="email" etiqueta="Email" tipo="email" requerido autoComplete="email" />
         <Campo id="telefono" etiqueta="Teléfono" tipo="tel" autoComplete="tel" />
       </div>
-      <Mensaje requerido placeholder="Cuéntanos si quieres comprar, vender o una valoración de tu vivienda" />
+      <Mensaje requerido placeholder="Cuéntanos si quieres comprar, vender o solicitar una valoración de tu vivienda" />
       <Privacidad />
       <Enviar aviso={aviso} />
     </form>

@@ -349,7 +349,7 @@ export function Contacto({
       <div className="mx-auto max-w-[1100px]">
         {intro && (
           <div className="mb-12 max-w-2xl">
-            <TituloSeccion className="sh-reveal mt-0">Hablemos de tu próxima casa</TituloSeccion>
+            <TituloSeccion className="sh-reveal mt-0">Hablemos de tu próximo hogar</TituloSeccion>
             <p className="mt-5 font-light leading-[1.8] text-cream/70">
               Cuéntanos si quieres comprar, vender o alquilar y te respondemos
               lo antes posible, sin compromiso.

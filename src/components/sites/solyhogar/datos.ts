@@ -71,15 +71,15 @@ export const inmuebles: Inmueble[] = [];
 
 export const valores = [
   {
-    titulo: "Te hablamos claro",
-    texto: "Desde la primera llamada sabes qué cuesta, qué papeles hacen falta y cuánto se suele tardar. Sin letra pequeña.",
+    titulo: "Transparencia desde el inicio",
+    texto: "Desde la primera llamada sabes qué cuesta, qué documentación se necesita y cuánto se suele tardar. Sin letra pequeña.",
   },
   {
-    titulo: "Sabes con quién hablas",
+    titulo: "Un único interlocutor",
     texto: "Una única persona se ocupa de tu operación de principio a fin y te atiende directamente.",
   },
   {
-    titulo: "Pocas casas, bien llevadas",
+    titulo: "Pocas viviendas, bien atendidas",
     texto: "Preferimos una cartera pequeña y cuidada a una lista interminable de anuncios.",
   },
   {
@@ -97,19 +97,19 @@ export const servicios = [
   },
   {
     titulo: "Vender tu vivienda",
-    texto: "Preparamos, publicitamos y enseñamos tu casa para venderla rápido y bien.",
+    texto: "Preparamos, promocionamos y enseñamos tu vivienda para venderla en el menor plazo y al mejor precio posible.",
     enlace: "/valoracion",
     cta: "Vender con nosotros",
   },
   {
     titulo: "Valoración gratuita",
-    texto: "Te decimos cuánto vale tu casa según el mercado real de tu zona, sin compromiso.",
+    texto: "Calculamos el valor de tu vivienda según el mercado real de tu zona, sin compromiso.",
     enlace: "/valoracion",
     cta: "Pedir valoración",
   },
   {
     titulo: "Acompañamiento completo",
-    texto: "Te ayudamos con papeles, notaría y todo el proceso hasta la firma.",
+    texto: "Te acompañamos con la documentación, la notaría y todo el proceso hasta la firma.",
     enlace: "/contacto",
     cta: "Contactar",
   },

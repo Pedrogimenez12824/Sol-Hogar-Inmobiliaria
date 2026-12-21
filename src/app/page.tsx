@@ -224,7 +224,7 @@ function Nosotros() {
             className="mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/90 sm:text-[1.05rem]"
             parrafos={[
               "Fundé Sol & Hogar porque comprar o vender una casa no debería ser complicado. Quiero que sepas en todo momento cómo avanza tu operación, qué falta y cuánto queda.",
-              "Llevo pocas viviendas a la vez para poder dedicarles tiempo de verdad: las fotos, las visitas, los papeles y la firma en notaría. Cuando llamas, te atiendo yo personalmente.",
+              "Llevo pocas viviendas a la vez para poder dedicarles el tiempo que merecen: las fotos, las visitas, la documentación y la firma en notaría. Cuando llamas, te atiendo yo personalmente.",
             ]}
           />
           {datos.fundador && <p className="mt-8 font-script text-4xl text-gold">{datos.fundador}</p>}

@@ -28,8 +28,8 @@ const lista: Noticia[] = [
       "- Hay tipos reducidos para la vivienda habitual de algunos compradores, como menores de 36 años, familias numerosas o monoparentales y personas con discapacidad, siempre que se cumplan los límites de patrimonio. Vale la pena comprobar si te corresponde antes de firmar.",
       "- Vivienda nueva, comprada directamente al promotor: en lugar de ITP se paga IVA, que para viviendas es del 10 %, más el impuesto de Actos Jurídicos Documentados.",
       "## Notaría, registro y gestoría",
-      "- Notaría: depende del precio y de la extensión de la escritura. Suele moverse entre unos cientos de euros y algo más de mil.",
-      "- Registro de la Propiedad: es lo que pone la casa a tu nombre. Lo habitual es que lo pague el comprador.",
+      "- Notaría: depende del precio y de la extensión de la escritura. Suele oscilar entre unos cientos de euros y algo más de mil.",
+      "- Registro de la Propiedad: inscribe la vivienda a tu nombre. Lo habitual es que lo pague el comprador.",
       "- Gestoría: si la contratas, se encarga de liquidar los impuestos y de llevar la escritura al registro.",
       "## Si pides hipoteca",
       "El banco suele financiar como máximo el 80 % del valor de tasación. Eso significa que, además de los gastos, necesitarás ahorrado el 20 % restante. La tasación la paga el comprador; la notaría, el registro y la gestoría de la hipoteca corresponden al banco.",
@@ -45,11 +45,11 @@ const lista: Noticia[] = [
     categoria: "Consejos",
     imagen: "/sites/solyhogar/foto-salon-diseno.jpg",
     resumen:
-      "El contrato de arras es el paso entre el acuerdo de palabra y la notaría. Te explicamos los tipos que existen y qué pasa si alguien se echa atrás.",
+      "El contrato de arras es el paso entre el acuerdo de palabra y la notaría. Te explicamos los tipos que existen y qué ocurre si una de las partes desiste.",
     cuerpo: [
       "Cuando comprador y vendedor se ponen de acuerdo en el precio, lo normal es firmar un contrato de arras. El comprador entrega una cantidad como señal, que suele rondar el 10 % del precio, y ambas partes se comprometen a firmar la escritura en un plazo.",
       "## Los tres tipos de arras",
-      "- Penitenciales: son las más habituales. Permiten a cualquiera de las dos partes echarse atrás. Si es el comprador, pierde la señal; si es el vendedor, tiene que devolverla duplicada.",
+      "- Penitenciales: son las más habituales. Permiten a cualquiera de las dos partes desistir de la operación. Si es el comprador, pierde la señal; si es el vendedor, tiene que devolverla duplicada.",
       "- Confirmatorias: son un pago a cuenta del precio. Si alguien incumple, la otra parte puede exigir que se cumpla el contrato o pedir que se resuelva con indemnización.",
       "- Penales: fijan una penalización por incumplir, pero además se puede exigir que la venta siga adelante.",
       "Si el contrato no dice claramente de qué tipo son, se entienden como confirmatorias. Por eso es importante que quede escrito.",
@@ -70,9 +70,9 @@ const lista: Noticia[] = [
     categoria: "Consejos",
     imagen: "/sites/solyhogar/foto-casa-atardecer.jpg",
     resumen:
-      "La plusvalía municipal y la declaración de la renta son los dos que tocan al vendedor. Te contamos cuándo se pagan y en qué casos puedes no pagar.",
+      "La plusvalía municipal y la declaración de la renta son los dos impuestos que corresponden al vendedor. Te contamos cuándo se pagan y en qué casos puedes no pagar.",
     cuerpo: [
-      "Vender una vivienda tiene consecuencias fiscales para el vendedor. Conviene conocerlas antes de fijar el precio, para saber con cuánto dinero te quedarás de verdad.",
+      "Vender una vivienda tiene consecuencias fiscales para el vendedor. Conviene conocerlas antes de fijar el precio, para saber qué importe neto recibirás.",
       "## Plusvalía municipal",
       "Es un impuesto del ayuntamiento que grava la subida de valor del suelo durante los años en que has sido propietario. Lo paga el vendedor, salvo que se pacte otra cosa.",
       "- Si vendes por menos de lo que te costó, puedes acreditarlo y no pagar.",
@@ -101,11 +101,11 @@ const lista: Noticia[] = [
     cuerpo: [
       "Una casa con el precio demasiado alto pasa semanas en los portales sin recibir visitas, y cuando por fin se rebaja ya parece que tiene algún problema. Una casa bien valorada desde el principio se vende antes y, muchas veces, mejor.",
       "## Lo que se compara",
-      "La base de cualquier valoración son las ventas reales de viviendas parecidas en la misma zona. No los precios que piden los anuncios, que suelen estar por encima, sino lo que se ha pagado de verdad.",
+      "La base de cualquier valoración son las ventas reales de viviendas parecidas en la misma zona. No los precios que piden los anuncios, que suelen estar por encima, sino los precios a los que realmente se han cerrado las ventas.",
       "## Lo que sube o baja el precio",
       "- Ubicación concreta: la calle, los servicios cercanos, el transporte y el ruido.",
       "- Superficie útil y distribución: dos casas con los mismos metros pueden valer distinto si una aprovecha mejor el espacio.",
-      "- Planta, ascensor y orientación: la luz natural se paga.",
+      "- Planta, ascensor y orientación: la luz natural se valora mucho.",
       "- Estado de conservación y reformas recientes, sobre todo de cocina, baños, ventanas y calefacción.",
       "- Extras como garaje, trastero, terraza o jardín.",
       "- Eficiencia energética: cada vez pesa más en la decisión del comprador.",
@@ -132,7 +132,7 @@ const lista: Noticia[] = [
       "- Tipo mixto: fijo unos años y variable el resto.",
       "Fíjate también en la TAE y en los productos que te piden contratar para bonificar el interés, como seguros o domiciliar la nómina.",
       "## 3. Tasación",
-      "Cuando tengas casa, el banco encarga una tasación para saber cuánto vale. Lo que te prestan depende de esa cifra, no del precio que hayas pactado.",
+      "Una vez elegida la vivienda, el banco encarga una tasación para saber cuánto vale. Lo que te prestan depende de esa cifra, no del precio que hayas pactado.",
       "## 4. Documentos antes de firmar",
       "El banco te entregará la Ficha Europea de Información Normalizada (FEIN), con todas las condiciones. Desde ese momento tienes al menos 10 días naturales para estudiarla, y antes de firmar irás al notario a resolver dudas de forma gratuita.",
       "## 5. Firma",
@@ -169,7 +169,7 @@ const lista: Noticia[] = [
     categoria: "Consejos",
     imagen: "/sites/solyhogar/foto-firma.jpg",
     resumen:
-      "Tener los papeles preparados desde el principio acorta los plazos y da confianza al comprador. Te contamos cuáles son los habituales.",
+      "Tener la documentación preparada desde el principio acorta los plazos y da confianza al comprador. Te contamos cuáles son los habituales.",
     cuerpo: [
       "Cuando decides vender tu casa, conviene reunir la documentación antes de empezar a enseñarla. Así evitas retrasos en el momento de la reserva y de la firma.",
       "## Los documentos habituales",
@@ -193,7 +193,7 @@ const lista: Noticia[] = [
     resumen:
       "Pequeños cambios hacen que el comprador se imagine viviendo en tu casa. Luz, orden y pocos objetos personales.",
     cuerpo: [
-      "La primera impresión cuenta. Antes de abrir la puerta a los compradores, merece la pena dedicar un rato a preparar la vivienda.",
+      "La primera impresión cuenta. Antes de abrir la puerta a los compradores, merece la pena dedicar un tiempo a preparar la vivienda.",
       "## Claves para una buena visita",
       "- Abre persianas y cortinas: una casa luminosa parece más amplia.",
       "- Ordena y despeja superficies; guarda objetos personales y fotos.",
