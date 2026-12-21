@@ -241,3 +241,43 @@
 :is(header, footer) :is(.text-cream\/40, .text-cream\/45) {
   color: color-mix(in oklab, var(--color-cream) 62%, transparent);
 }
+
+/* ── Detalles al hacer scroll (motor en animaciones-motor.js) ──
+   Ajustes: --sh-dur (duración), --sh-paso (retraso entre elementos en cascada),
+   --sh-subida (cuánto suben al aparecer). */
+:root {
+  --sh-dur: 900ms;
+  --sh-paso: 110ms;
+  --sh-subida: 28px;
+  --sh-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.sh-anim .sh-reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--sh-subida), 0);
+  transition:
+    opacity var(--sh-dur) var(--sh-ease),
+    transform var(--sh-dur) var(--sh-ease);
+  transition-delay: calc(var(--sh-i, 0) * var(--sh-paso));
+}
+.sh-anim .sh-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Parallax suave: la foto se mueve un poco dentro de su marco */
+.sh-anim [data-sh-parallax] .sh-par-foto {
+  transform: translate3d(0, calc(var(--sh-par, 0) * 24px), 0) scale(1.08);
+  will-change: transform;
+}
+.sh-anim [data-sh-parallax] .sh-par-lento {
+  transform: translate3d(0, calc(var(--sh-par, 0) * -36px), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-reveal,
+  .sh-par-foto,
+  .sh-par-lento {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

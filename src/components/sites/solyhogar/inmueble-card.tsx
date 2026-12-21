@@ -23,7 +23,7 @@ export function InmuebleCard({ inmueble: p }: { inmueble: Inmueble }) {
 
   return (
     <Link href={`/inmuebles/${p.id}`} className="group flex flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[linear-gradient(160deg,#f3ede3_0%,#e3d8c6_100%)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[linear-gradient(160deg,#2d2924_0%,#3a3229_100%)]">
         {p.fotos?.[0] ? (
           <Image
             src={p.fotos[0]}

@@ -23,7 +23,7 @@ export default function Noticias() {
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {noticias.map((n) => (
                 <Link key={n.slug} href={`/noticias/${n.slug}`} className="group flex flex-col overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[linear-gradient(160deg,#f3ede3_0%,#e3d8c6_100%)]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[linear-gradient(160deg,#2d2924_0%,#3a3229_100%)]">
                     {n.imagen ? (
                       <Image src={n.imagen} alt="" fill className="object-cover transition duration-500 group-hover:scale-[1.03]" sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw" />
                     ) : (

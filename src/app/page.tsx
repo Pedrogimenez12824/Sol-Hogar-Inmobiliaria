@@ -11,7 +11,7 @@ import { datos, inmuebles, servicios } from "@/components/sites/solyhogar/datos"
 import { formatoFecha, noticias } from "@/components/sites/solyhogar/noticias";
 import { AsiTrabajamos } from "@/components/sites/solyhogar/asi-trabajamos";
 import { InmuebleCard } from "@/components/sites/solyhogar/inmueble-card";
-import { InstagramIcon, LogoStacked } from "@/components/sites/solyhogar/logo";
+import { InstagramIcon, LogoMark, LogoStacked } from "@/components/sites/solyhogar/logo";
 
 function EnlaceFlecha({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -33,18 +33,18 @@ function Hero() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(201,164,108,0.16),transparent_62%)]" />
 
       <div className="flex flex-col items-center text-center">
-        <LogoStacked />
-        <h1 className="mt-6 sm:mt-8 font-brand text-[2.6rem] font-medium leading-[1.05] text-cream sm:text-[3.4rem] 2xl:text-[4rem]">
+        <div className="sh-reveal"><LogoStacked /></div>
+        <h1 style={{ "--sh-i": 1 } as React.CSSProperties} className="sh-reveal mt-6 sm:mt-8 font-brand text-[2.6rem] font-medium leading-[1.05] text-cream sm:text-[3.4rem] 2xl:text-[4rem]">
           {datos.eslogan}
           <span className="mt-2 block font-script text-[3.6rem] font-normal text-gold sm:text-[4.6rem] 2xl:text-[5.5rem]">
             {datos.esloganScript}
           </span>
         </h1>
-        <p className="mt-6 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-cream/60 sm:text-[0.75rem] sm:tracking-[0.35em]">
+        <p style={{ "--sh-i": 2 } as React.CSSProperties} className="sh-reveal mt-6 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-cream/60 sm:text-[0.75rem] sm:tracking-[0.35em]">
           Compra <span className="mx-1.5 text-gold sm:mx-2">·</span> Venta <span className="mx-1.5 text-gold sm:mx-2">·</span> Alquiler{" "}
           <span className="mx-1.5 text-gold sm:mx-2">·</span> Valoraciones
         </p>
-        <div className="mt-7 flex w-full max-w-[520px] flex-col gap-3 sm:flex-row sm:justify-center">
+        <div style={{ "--sh-i": 3 } as React.CSSProperties} className="sh-reveal mt-7 flex w-full max-w-[520px] flex-col gap-3 sm:flex-row sm:justify-center">
           <BotonLleno href="/valoracion" className="sm:px-7">
             Valora tu casa gratis
           </BotonLleno>
@@ -66,7 +66,7 @@ function Accesos() {
       texto: "Mira los pisos, casas y locales que llevamos. Si no ves lo que buscas, cuéntanoslo y te avisamos cuando entre algo que encaje.",
       enlace: "/inmuebles",
       cta: "Ver inmuebles",
-      fondo: "bg-[#f1ebdf]",
+      fondo: "bg-[#2b2620]",
     },
     {
       id: "valoracion",
@@ -75,18 +75,19 @@ function Accesos() {
       texto: "Vamos a ver tu casa y te decimos un precio real según lo que se está vendiendo en tu zona. Gratis y sin compromiso.",
       enlace: "/valoracion",
       cta: "Pedir valoración",
-      fondo: "bg-[#e5ecef]",
+      fondo: "bg-[#232729]",
     },
   ];
   return (
     <section className="bg-ink px-4 py-16 sm:px-[45px] sm:py-20">
       <div className="mx-auto grid max-w-[1350px] gap-6 md:grid-cols-2 md:gap-8">
-        {tarjetas.map(({ id, etiqueta, titulo, texto, enlace, cta, fondo }) => (
+        {tarjetas.map(({ id, etiqueta, titulo, texto, enlace, cta, fondo }, i) => (
           <Link
             key={id}
             id={id}
             href={enlace}
-            className={`group flex scroll-mt-24 flex-col rounded-[20px] p-8 transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)] sm:p-12 ${fondo}`}
+            style={{ "--sh-i": i } as React.CSSProperties}
+            className={`sh-reveal group flex scroll-mt-24 flex-col rounded-[20px] border border-gold/10 p-8 transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)] sm:p-12 ${fondo}`}
           >
             <div className="flex flex-col">
               <p className="text-sm text-cream/70">{etiqueta}</p>
@@ -104,36 +105,35 @@ function Accesos() {
 }
 
 function Inmuebles() {
-  if (inmuebles.length === 0) {
-    return (
-      <section id="inmuebles" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-24">
-        <div className="mx-auto grid max-w-[1350px] gap-10 rounded-[20px] bg-panel p-8 shadow-[0_6px_24px_rgba(40,30,15,0.08)] sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
-          <div>
-            <TituloSeccion className="mt-0">Estamos preparando las primeras viviendas</TituloSeccion>
-            <p className="mt-5 max-w-xl leading-[1.8] text-cream/75 sm:text-[1.05rem]">
-              Muy pronto verás aquí los pisos y casas que llevamos. Si buscas algo concreto, dinos zona, presupuesto y
-              lo que necesitas, y te avisamos antes de publicarlo.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
-            <BotonLleno href="/contacto">Dime qué buscas</BotonLleno>
-            <BotonContorno href="/valoracion">Quiero vender mi casa</BotonContorno>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const huecos = inmuebles.length === 0;
   return (
     <section id="inmuebles" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
-        <TituloSeccion className="mt-0 text-center">Inmuebles destacados{datos.ciudad ? ` en ${datos.ciudad}` : ""}</TituloSeccion>
+        <TituloSeccion className="sh-reveal mt-0 text-center">Inmuebles destacados{datos.ciudad ? ` en ${datos.ciudad}` : ""}</TituloSeccion>
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {inmuebles.slice(0, 4).map((p) => (
-            <InmuebleCard key={p.id} inmueble={p} />
-          ))}
+          {huecos
+            ? Array.from({ length: 4 }, (_, i) => (
+                <div key={i} className="sh-reveal group overflow-hidden rounded-[20px] bg-panel" style={{ "--sh-i": i } as React.CSSProperties}>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[linear-gradient(160deg,#2d2924_0%,#3a3229_100%)]">
+                    <LogoMark className="absolute inset-0 m-auto w-24 opacity-60" />
+                    <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-gold ">
+                      Próximamente
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <p className="font-brand text-2xl font-medium text-cream/80">Nuevo inmueble</p>
+                    <p className="mt-1 text-sm font-light text-cream/50">Muy pronto disponible</p>
+                  </div>
+                </div>
+              ))
+            : inmuebles.slice(0, 4).map((p) => <InmuebleCard key={p.id} inmueble={p} />)}
         </div>
         <div className="mt-14 flex justify-center">
-          <BotonContorno href="/inmuebles">Ver todos los inmuebles</BotonContorno>
+          {huecos ? (
+            <BotonContorno href="/contacto">Pregúntanos por inmuebles</BotonContorno>
+          ) : (
+            <BotonContorno href="/inmuebles">Ver todos los inmuebles</BotonContorno>
+          )}
         </div>
       </div>
     </section>
@@ -144,16 +144,16 @@ function Banner() {
   return (
     <section className="bg-ink px-4 py-12 sm:px-[45px]">
       <div className="oscuro relative mx-auto grid max-w-[1350px] overflow-hidden rounded-[20px] bg-ink md:min-h-[420px] md:grid-cols-[1.1fr_1fr]">
-        <div className="relative aspect-square max-h-[420px] w-full md:aspect-auto md:max-h-none">
+        <div data-sh-parallax className="relative aspect-square max-h-[420px] w-full md:aspect-auto md:max-h-none">
           <Image
             src="/sites/solyhogar/logo-dorado.jpg"
             alt="Sol & Hogar Inmobiliaria"
             fill
             sizes="(min-width:768px) 600px, 100vw"
-            className="object-contain p-4 mix-blend-lighten [mask-image:radial-gradient(circle_closest-side,black_70%,transparent)] md:p-6"
+            className="sh-par-lento object-contain p-4 mix-blend-lighten [mask-image:radial-gradient(circle_closest-side,black_70%,transparent)] md:p-6"
           />
         </div>
-        <div className="relative flex flex-col items-end justify-end gap-6 p-8 pt-2 text-right sm:p-12 md:pt-12">
+        <div className="sh-reveal relative flex flex-col items-end justify-end gap-6 p-8 pt-2 text-right sm:p-12 md:pt-12">
           <p className="font-brand text-[2rem] font-medium leading-tight text-cream sm:text-[2.8rem]">
             ¿Buscas tu <span className="font-script text-[3rem] font-normal text-gold sm:text-[4rem]">próximo hogar</span>?
           </p>
@@ -171,12 +171,12 @@ function Noticias() {
     <section className="bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <TituloSeccion className="mt-0">Consejos para comprar y vender</TituloSeccion>
+          <TituloSeccion className="sh-reveal mt-0">Consejos para comprar y vender</TituloSeccion>
           <EnlaceFlecha href="/noticias">Ver todas</EnlaceFlecha>
         </div>
         <div className={`mt-12 grid gap-8 ${noticias.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-          {noticias.slice(0, 3).map((n) => (
-            <Link key={n.slug} href={`/noticias/${n.slug}`} className="group flex flex-col overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
+          {noticias.slice(0, 3).map((n, i) => (
+            <Link key={n.slug} href={`/noticias/${n.slug}`} style={{ "--sh-i": i } as React.CSSProperties} className="sh-reveal group flex flex-col overflow-hidden rounded-[20px] bg-panel shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
               {n.imagen && (
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -215,8 +215,8 @@ function Nosotros() {
     <section id="nosotros" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto grid max-w-[1350px] items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
         <div>
-          <TituloSeccion className="mt-0">Hola, soy Santiago</TituloSeccion>
-          <div className="mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/75 sm:text-[1.05rem]">
+          <TituloSeccion className="sh-reveal mt-0">Hola, soy Santiago</TituloSeccion>
+          <div style={{ "--sh-i": 1 } as React.CSSProperties} className="sh-reveal mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/75 sm:text-[1.05rem]">
             <p>
               Monté Sol &amp; Hogar porque comprar o vender una casa no debería ser un lío. Quiero que sepas en todo
               momento cómo va lo tuyo, qué falta y cuánto queda.
@@ -239,14 +239,14 @@ function Nosotros() {
             </a>
           </div>
         </div>
-        <figure className="mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end">
+        <figure className="sh-reveal mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end">
           <div className="rounded-[24px] bg-panel p-3 shadow-[0_6px_24px_rgba(40,30,15,0.08)]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-black">
+            <div data-sh-parallax className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-black">
               <Image
                 src="/sites/solyhogar/santiago.jpg"
                 alt={datos.fundador ? `${datos.fundador}, fundador de Sol & Hogar Inmobiliaria` : "Fundador de Sol & Hogar Inmobiliaria"}
                 fill
-                className="object-cover object-center"
+                className="sh-par-foto object-cover object-center"
                 sizes="(min-width:1024px) 400px, 100vw"
               />
             </div>
@@ -262,16 +262,17 @@ function Servicios() {
     <section id="servicios" className="scroll-mt-16 bg-ink-2 px-4 py-20 sm:px-[45px] sm:py-28">
       <div className="mx-auto max-w-[1350px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <TituloSeccion className="mt-0">En qué te ayudamos</TituloSeccion>
+          <TituloSeccion className="sh-reveal mt-0">En qué te ayudamos</TituloSeccion>
           <EnlaceFlecha href="/servicios">Todos los servicios</EnlaceFlecha>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {servicios.map((s) => {
+          {servicios.map((s, i) => {
             return (
               <Link
                 key={s.titulo}
                 href={s.enlace}
-                className="group flex flex-col rounded-[20px] bg-panel p-8 shadow-[0_6px_24px_rgba(40,30,15,0.08)] transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)]"
+                style={{ "--sh-i": i } as React.CSSProperties}
+                className="sh-reveal group flex flex-col rounded-[20px] bg-panel p-8 shadow-[0_6px_24px_rgba(40,30,15,0.08)] transition-shadow hover:shadow-[0_10px_30px_rgba(40,30,15,0.12)]"
               >
                 <h3 className="font-brand text-[1.6rem] font-medium leading-tight text-cream">{s.titulo}</h3>
                 <p className="mt-3 flex-1 leading-[1.75] text-cream/75">{s.texto}</p>

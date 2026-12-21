@@ -14,6 +14,7 @@ import { datos, equipo } from "./datos";
 import { BarraInferior, Footer } from "./footer";
 import { ContactForm } from "./formularios";
 import { Header } from "./header";
+import { Animaciones } from "./animaciones";
 import { InstagramIcon, LogoMark } from "./logo";
 
 const estiloBoton =
@@ -113,13 +114,14 @@ export function Pagina({ children }: { children: ReactNode }) {
         Saltar al contenido
       </a>
       <Header />
-      <main id="contenido" tabIndex={-1} className="claro flex-1 outline-none">
+      <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
       <div className="pb-[60px] sm:pb-[64px]">
         <Footer />
       </div>
       <BarraInferior />
+      <Animaciones />
     </>
   );
 }
@@ -140,11 +142,11 @@ export function Cabecera({
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,rgba(201,164,108,0.12),transparent_55%)]" />
       <div className="mx-auto max-w-[1350px]">
         {antetitulo && <Antetitulo>{antetitulo}</Antetitulo>}
-        <h1 className="mt-5 max-w-3xl font-brand text-[2.6rem] font-medium leading-[1.05] text-balance text-cream sm:text-[4rem]">
+        <h1 className="sh-reveal mt-5 max-w-3xl font-brand text-[2.6rem] font-medium leading-[1.05] text-balance text-cream sm:text-[4rem]">
           {titulo}
         </h1>
         {texto && (
-          <div className="mt-6 max-w-2xl text-[1.05rem] font-light leading-[1.8] text-cream/75">
+          <div style={{ "--sh-i": 1 } as React.CSSProperties} className="sh-reveal mt-6 max-w-2xl text-[1.05rem] font-light leading-[1.8] text-cream/75">
             {texto}
           </div>
         )}
@@ -339,7 +341,7 @@ export function Contacto({
       <div className="mx-auto max-w-[1100px]">
         {intro && (
           <div className="mb-12 max-w-2xl">
-            <TituloSeccion className="mt-0">Hablemos de tu próxima casa</TituloSeccion>
+            <TituloSeccion className="sh-reveal mt-0">Hablemos de tu próxima casa</TituloSeccion>
             <p className="mt-5 font-light leading-[1.8] text-cream/70">
               Cuéntanos si quieres comprar, vender o alquilar y te respondemos
               lo antes posible, sin compromiso.
@@ -347,11 +349,11 @@ export function Contacto({
           </div>
         )}
 
-        <div className="rounded-[20px] bg-panel p-6 shadow-[0_6px_24px_rgba(40,30,15,0.08)] sm:p-10">
+        <div className="sh-reveal rounded-[20px] bg-panel p-6 shadow-[0_6px_24px_rgba(40,30,15,0.08)] sm:p-10">
           <ContactForm titulo="Escríbenos" />
         </div>
 
-        <div className="mt-8 rounded-[20px] bg-ink-2 p-6 sm:p-10">
+        <div className="sh-reveal mt-8 rounded-[20px] bg-ink-2 p-6 sm:p-10">
           <h3 className="font-brand text-[1.9rem] font-medium leading-tight text-cream">
             Datos de contacto
           </h3>
