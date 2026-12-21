@@ -330,12 +330,6 @@ export function TarjetaAgencia() {
         </p>
       </div>
       <ListaContacto className="mt-5 p-5" />
-      <h3 className="mt-8 text-[0.68rem] font-medium uppercase tracking-[0.3em] text-cream/50">
-        Nuestro equipo
-      </h3>
-      <div className="mt-4">
-        <Equipo tamano="sm" />
-      </div>
     </div>
   );
 }
@@ -372,14 +366,6 @@ export function Contacto({
             Datos de contacto
           </h3>
           <ListaContacto className="mt-8 grid justify-start gap-x-10 gap-y-5 rounded-none border-0 p-0 sm:grid-cols-2 sm:justify-stretch lg:grid-cols-3" />
-          <div className="mt-10 border-t border-gold/15 pt-10 text-center">
-            <p className="text-[0.68rem] font-medium uppercase tracking-[0.3em] text-cream/50">
-              Nuestro equipo
-            </p>
-            <div className="mt-6">
-              <Equipo tamano="lg" centrado />
-            </div>
-          </div>
         </div>
       </div>
     </section>

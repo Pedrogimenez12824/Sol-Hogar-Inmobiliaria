@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BotonContorno, Cabecera, Equipo, ListaContacto, Pagina } from "@/components/sites/solyhogar/bloques";
+import { BotonContorno, Cabecera, ListaContacto, Pagina } from "@/components/sites/solyhogar/bloques";
 import { datos } from "@/components/sites/solyhogar/datos";
 
 export const metadata: Metadata = {
@@ -56,16 +56,6 @@ export default function QuienesSomos() {
               <Image src="/sites/solyhogar/fundador-marca.jpg" alt="Fundador de Sol & Hogar Inmobiliaria junto al logotipo" fill className="object-cover object-top" sizes="(min-width:1024px) 520px, 100vw" />
             </div>
             <ListaContacto />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-ink-2 px-4 py-16 sm:px-[45px]">
-        <div className="mx-auto max-w-[1350px] text-center">
-          <p className="text-xs font-bold tracking-[0.3em] text-gold">QUIÉN ES QUIÉN</p>
-          <h2 className="mt-2 font-brand text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">Nuestro equipo</h2>
-          <div className="mt-10">
-            <Equipo tamano="lg" centrado />
           </div>
         </div>
       </section>
