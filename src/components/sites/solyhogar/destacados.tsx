@@ -65,9 +65,9 @@ export function Destacados() {
             </p>
             <div>
               <p className="mb-6 leading-[1.75] text-cream/75">
-                Dinos zona, presupuesto y lo que necesitas, y te avisamos en cuanto entre algo que encaje.
+                Indícanos la zona, tu presupuesto y lo que necesitas, y te avisaremos en cuanto tengamos algo que encaje.
               </p>
-              <BotonLleno href={huecos ? "/contacto" : "/inmuebles"}>{huecos ? "Cuéntanoslo" : "Ver todos"}</BotonLleno>
+              <BotonLleno href={huecos ? "/contacto" : "/inmuebles"}>{huecos ? "Cuéntanos qué buscas" : "Ver todos"}</BotonLleno>
             </div>
           </div>
         </li>

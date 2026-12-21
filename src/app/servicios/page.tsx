@@ -58,13 +58,13 @@ export default function Servicios() {
             <h2 className="font-brand text-[1.9rem] font-semibold leading-tight text-cream">Las mejores herramientas para promocionar tu vivienda</h2>
             <p className="mt-3 leading-relaxed text-cream/70">
               Preparamos un reportaje de fotos de calidad, publicamos tu inmueble en esta web, en los principales portales y en
-              nuestro Instagram, y lo enseñamos a compradores que ya buscan algo como lo tuyo.
+              nuestro Instagram, y lo enseñamos a compradores que ya buscan una vivienda como la tuya.
             </p>
           </div>
           <div className="lg:border-l lg:border-gold/15 lg:pl-20">
             <h2 className="font-brand text-[1.9rem] font-semibold leading-tight text-cream">¿Por qué Sol &amp; Hogar?</h2>
             <p className="mt-3 leading-relaxed text-cream/70">
-              Damos soluciones inmobiliarias rápidas y ajustadas al mercado actual. No buscamos tener más inmuebles que nadie,
+              Ofrecemos un servicio ágil y ajustado al mercado actual. No buscamos tener más inmuebles que nadie,
               sino cuidar cada uno y a cada cliente como si fuera el único.
             </p>
           </div>

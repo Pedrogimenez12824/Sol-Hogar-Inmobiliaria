@@ -73,7 +73,7 @@ function Accesos() {
       id: "comprar",
       etiqueta: "Comprar o alquilar",
       titulo: "Busco casa",
-      texto: "Mira los pisos, casas y locales que llevamos. Si no ves lo que buscas, cuéntanoslo y te avisamos cuando entre algo que encaje.",
+      texto: "Consulta los pisos, casas y locales que tenemos a la venta. Si no encuentras lo que buscas, cuéntanoslo y te avisaremos cuando tengamos algo que encaje.",
       enlace: "/inmuebles",
       cta: "Ver inmuebles",
       fondo: "bg-[#2b2620]",
@@ -83,7 +83,7 @@ function Accesos() {
       id: "valoracion",
       etiqueta: "Vender",
       titulo: "Quiero vender",
-      texto: "Vamos a ver tu casa y te decimos un precio real según lo que se está vendiendo en tu zona. Gratis y sin compromiso.",
+      texto: "Visitamos tu vivienda y te damos un precio realista, basado en las ventas recientes de tu zona. Gratis y sin compromiso.",
       enlace: "/valoracion",
       cta: "Pedir valoración",
       fondo: "bg-[#232729]",
@@ -223,8 +223,8 @@ function Nosotros() {
           <TextoQueSeEnciende
             className="mt-6 max-w-xl space-y-5 font-light leading-[1.85] text-cream/90 sm:text-[1.05rem]"
             parrafos={[
-              "Monté Sol & Hogar porque comprar o vender una casa no debería ser un lío. Quiero que sepas en todo momento cómo va lo tuyo, qué falta y cuánto queda.",
-              "Llevo pocas viviendas a la vez para poder dedicarles tiempo de verdad: las fotos, las visitas, los papeles y la firma en notaría. Si me llamas, te cojo yo.",
+              "Fundé Sol & Hogar porque comprar o vender una casa no debería ser complicado. Quiero que sepas en todo momento cómo avanza tu operación, qué falta y cuánto queda.",
+              "Llevo pocas viviendas a la vez para poder dedicarles tiempo de verdad: las fotos, las visitas, los papeles y la firma en notaría. Cuando llamas, te atiendo yo personalmente.",
             ]}
           />
           {datos.fundador && <p className="mt-8 font-script text-4xl text-gold">{datos.fundador}</p>}

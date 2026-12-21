@@ -22,7 +22,7 @@ export function AsiTrabajamos() {
               Así trabajamos
             </h2>
             <p className="how-we-work__intro">
-              Sin promesas raras ni prisas: lo que te decimos el primer día es lo que hacemos.
+              Sin promesas vacías ni prisas: lo que te planteamos el primer día es lo que cumplimos.
             </p>
             <div className="how-we-work__visual" aria-hidden="true">
               <p className="how-we-work__counter">
